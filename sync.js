@@ -58,7 +58,7 @@ async function apply(secret,out){
  localStorage.setItem(key,out.body);
  remember(secret,out.rev,base);
  for(const k of Object.keys(db))delete db[k];
- Object.assign(db,JSON.parse(out.body));render();return true
+ Object.assign(db,JSON.parse(out.body));updateOutdoorSlots();render();return true
 }
 async function join(){
  const match=location.hash.match(/^#join=([a-f0-9]{64})$/);
