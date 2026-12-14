@@ -1,5 +1,5 @@
-const cacheName = 'seira-v3-1';
-const shell = ['./','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const cacheName = 'seira-v4-1';
+const shell = ['./','./favicon.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });
