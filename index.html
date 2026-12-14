@@ -1,0 +1,509 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174e43"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><title>Σειρά · Καθαριότητες διμοιρίας</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#193d35;font:16px/1.5 "Inter",Arial,sans-serif}header{background:white;border-bottom:1px solid #d8e1db}header>div,main{max-width:1120px;margin:auto;padding:20px 28px}header>div,.line,.brand,nav,.row,.day{display:flex;align-items:center;gap:14px}.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.mark{background:#c9ed87;border-radius:12px;color:#184e41;padding:2px 11px;font-size:29px}.line{justify-content:space-between;flex-wrap:wrap}nav{margin-left:auto;flex-wrap:wrap;gap:5px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #ccd8d0;background:white;color:#214638;border-radius:9px;padding:9px 14px;font-weight:650}nav button{border:0;background:none}nav .on{background:#e8f2e9}.hero{position:relative;overflow:hidden;margin:9px 0 22px;background:#184e42;color:white;border-radius:19px;padding:27px 32px}.hero:after{content:"";position:absolute;right:-45px;top:-75px;width:290px;height:300px;background:repeating-linear-gradient(135deg,transparent 0 17px,#ffffff10 18px 20px);transform:rotate(7deg);pointer-events:none}.hero p{margin:4px 0;color:#d4e7db}.hero h1{font-size:clamp(30px,5vw,46px);margin:2px 0;letter-spacing:-1.8px}.hero small{color:#d2f3a9;font-weight:bold}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}.card{background:white;border:1px solid #d9e2db;border-radius:16px;padding:24px;margin-bottom:18px}h2{margin:0;font-size:22px;letter-spacing:-.6px}h3{margin:0;font-size:17px}.hint,small{color:#546c60}.hint{margin:5px 0 18px;font-size:15px}.primary{background:#c4eb85;border-color:#b7db80;color:#1e4027}.dark{background:#205746;color:white;border-color:#205746}.wide{width:100%;margin-top:16px}.day{background:#f2f6ef;border-radius:10px;padding:12px;margin:15px 0}.day input{margin-left:auto;min-width:0}.row{padding:13px 0;border-bottom:1px solid #e1e7e2;justify-content:space-between;overflow-wrap:anywhere}.row:last-child{border-bottom:0}.icon{display:inline-grid;place-items:center;width:36px;height:36px;background:#edf4e9;border-radius:10px;color:#3a6244;flex-shrink:0}.item{display:flex;gap:12px;align-items:center}.pill{background:#f0f4ee;border-radius:20px;padding:3px 10px;font-size:14px;white-space:nowrap}input,select,textarea{border:1px solid #c7d4ca;border-radius:8px;padding:9px;background:#fff;color:#233e32;max-width:100%}label{display:block;font-size:14px;font-weight:650;margin:12px 0}label input,label select,label textarea{display:block;width:100%;margin-top:4px}dialog{width:min(460px,94vw);border:0;border-radius:16px;padding:24px;color:inherit;max-height:90vh}dialog::backdrop{background:#11291db0}.empty{padding:12px;color:#566b5c;background:#f4f7f3;border-radius:8px}.tools{display:flex;gap:8px;flex-wrap:wrap}.extra{border-top:4px solid #adcfa0}.extra .icon{margin-bottom:12px;background:#e4f2cf;font-size:21px}.notice{color:#385d41;min-height:24px}.check{width:auto;display:inline}.actions{display:flex;align-items:center;gap:8px}.mutedBtn{padding:4px 8px;font-size:14px}footer{color:#63766b;font-size:13px;margin:12px 0}button:focus-visible,input:focus-visible{outline:3px solid #699d5e}
+@media(max-width:760px){header>div{flex-wrap:wrap;padding:12px 16px;gap:6px}nav{width:100%;margin:0;justify-content:space-between}nav button{font-size:14px;padding:8px}main{padding:12px}.hero{padding:21px}.grid{grid-template-columns:1fr;gap:0}.card{padding:18px}.hero:after{width:105px}.day{gap:6px}.row{gap:8px}}
+#mode a{color:#205746;font-weight:600;padding:8px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 7px;border-bottom:1px solid #88998f55}.team{border-top:2px solid #8eae9944;padding-top:16px;margin-top:18px}.team h3{color:#237352}.night{color-scheme:dark}.night body,.night .day,.night .empty,.night .pill,.night .icon{background:#10231f;color:#e3efe8}.night header,.night .card,.night dialog,.night button,.night select,.night input,.night textarea{background:#1b342e!important;color:#ecf6ed;border-color:#416356}.night .primary,.night .dark,.night .on{background:#c5e996!important;color:#123629}.night .team h3,.night .hint,.night footer,.night small,.night #mode a{color:#b4d7c6}.night [role=alert]{color:#ce7734!important}.night .row{border-color:#3e5b50}.editName{padding:0;text-align:left;border:none;background:transparent;text-decoration:underline;text-underline-offset:3px}nav{overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}#view{overflow-wrap:anywhere}@media(max-width:760px){header>div{display:block}nav{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:9px 2px;font-size:14px}.team .row{gap:5px}.team small{font-size:13px}.team select{padding:8px 4px}.tools button{font-size:14px}.grid>*{min-width:0}.hero h1{font-size:28px}.hero{padding:16px}.card{padding:14px}}
+ .metrics,.groups,.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metrics div{text-align:center;font-size:14px}.metrics b{display:block;font-size:2rem}.groups,.quick{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}.groups div{border:1px solid #81998966;border-radius:12px;padding:12px}.groups b{float:right}.groups small{display:block;clear:both}.job{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid #81998955}.job select,.actions select{font-size:14px;padding:7px;max-width:145px}.overview .day{margin-top:0}.hero{padding:18px 24px}.hero h1{font-size:32px}.hero p{display:none}.night .hero{background:#234e3d}details summary{cursor:pointer;padding:9px 0}.quick label{grid-column:span 2}dialog h3{margin-top:16px}
+@media(max-width:760px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}header nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;gap:0;justify-content:space-around;background:white;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 12px #0002}.night nav{background:#1b342e}nav button{font-size:clamp(11px,3vw,14px);padding:14px 3px;flex:auto}header>div{padding:6px 16px}.brand{font-size:20px}.mark{font-size:21px}.groups,.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick label{grid-column:auto}.groups div{padding:9px;font-size:14px}.groups b{float:none;display:block}.quick button{padding:12px 4px;font-size:14px}.job{flex-wrap:wrap}.hero h1{font-size:25px}.hero{margin:4px 0 12px}.actions{flex-wrap:wrap;justify-content:flex-end}.metrics div{font-size:13px}.overview .day input{max-width:56%}}
+</style><header><div><span class="brand"><span class="mark">≋</span>Σειρά</span><nav id="nav"></nav></div></header><main><div id="mode" class="line"></div><div role="alert" id="storageWarning" hidden style="background:#fff0c7;padding:12px;border-radius:10px"></div><section class="hero"><small>ΔΙΜΟΙΡΙΑ / ΚΑΘΑΡΙΟΤΗΤΕΣ</small><h1 id="title"></h1><p id="sub"></p></section><div id="view">Κατέβασε το αρχείο και άνοιξέ το με Chrome ή Edge για να εμφανιστεί το πρόγραμμα.</div><div class="notice" role="status" id="msg"></div><div class="tools"><button onclick="theme(!document.documentElement.classList.contains('night'))">Φωτεινό / Σκούρο</button><button onclick="backup()">Λήψη backup</button><button onclick="get('restoreFile').click()">Επαναφορά</button><input hidden type="file" id="restoreFile" accept=".json" onchange="restore(this.files[0]);this.value=''"></div><footer><span id="offlineStatus"></span> Τα στοιχεία αποθηκεύονται στον συγκεκριμένο περιηγητή.</footer></main><dialog id="modal"><form id="form"><div class="line"><h2 id="mt"></h2><button type="button" aria-label="Κλείσιμο" onclick="modal.close()">×</button></div><div id="fields"></div><button class="dark wide">Αποθήκευση</button></form></dialog><script>
+'use strict';
+const get=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>typeof crypto!=='undefined' && typeof crypto.randomUUID==='function' ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),today=()=>new Date().toLocaleDateString('sv-SE'),tabs=['Πρόγραμμα','Διμοιρία','Εργασίες','Ιστορικό'],titles=['Πρόγραμμα διμοιρίας','Η διμοιρία μου','Εργασίες καθαριότητας','Ιστορικό εργασιών'],subs=['Η κατανομή της ημέρας, σε μία ματιά.','Ονόματα, διαθεσιμότητα και σύνολο εργασιών.','Όρισε τις δουλειές και τα άτομα που χρειάζεται η καθεμία.','Όλες οι αναθέσεις και οι έξτρα δουλειές ανά ημέρα.'];
+let tab=0,date=today(),submit;
+const key='seira-v1';
+let temporary=false;
+function warnStorage(message){
+  temporary=true;
+  const banner=get('storageWarning');
+  banner.textContent=message+' Οι αλλαγές ισχύουν μόνο μέχρι να κλείσεις ή να ανανεώσεις τη σελίδα.';
+  banner.hidden=false;
+  document.querySelector('footer').hidden=true;
+}
+function readData(){
+  const people=[];
+  const empty={people,tasks:[],logs:[],away:{}};
+  let raw;
+  try {raw=localStorage.getItem(key)}
+  catch {warnStorage('Ο περιηγητής εμποδίζει την αποθήκευση.');return empty}
+  if(raw===null)return empty;
+  try {
+    const data=JSON.parse(raw);
+    for(const field of ['people','tasks','logs']){
+      if(!Array.isArray(data[field]) || data[field].some(row=>!row || typeof row.n!=='string'))throw Error();
+    }
+    data.away=data.away||{};
+    if(typeof data.away!=='object'||!Object.values(data.away).every(Array.isArray))throw Error();
+    return data;
+  }catch{
+    warnStorage('Τα αποθηκευμένα στοιχεία δεν διαβάζονται. Το αρχικό αντίγραφο διατηρήθηκε.');
+    return empty;
+  }
+}
+function persist(){
+  if(temporary)return;
+  try {localStorage.setItem(key,JSON.stringify(db))}
+  catch {warnStorage('Αδυναμία αποθήκευσης στη συσκευή.')}
+}
+const db=readData();
+const basicTasks=[['Τουαλέτες',5],['Προθάλαμοι',6],['Γήπεδο',4],['Εξωτερικοί χώροι',3]];
+if(!db.version){
+  const oldDefaults=db.tasks.length===3 && ['Θάλαμος','Τουαλέτες','Διάδρομος'].every(n=>db.tasks.some(t=>t.n===n&&t.k===1));
+  if(oldDefaults) db.tasks=basicTasks.map(([n,k])=>({id:db.tasks.find(t=>t.n===n)?.id||uid(),n,k}));
+  else for(const [n,k] of basicTasks){const t=db.tasks.find(t=>t.n===n);if(t)t.k=k;else db.tasks.push({id:uid(),n,k})}
+  db.version=2;persist();
+}
+const person=id=>db.people.find(p=>p.id===id)?.n||db.logs.find(l=>l.p===id&&l.former)?.former||'—',available=()=>db.people.filter(p=>!(db.away[date]||[]).includes(p.id)),daylogs=()=>db.logs.filter(l=>l.d===date),planned=()=>daylogs().filter(l=>!l.extra),format=d=>new Date(d+'T12:00').toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'}),options=arr=>arr.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join('');
+function save(message){draft=[];persist();render();if(temporary)message="Προσωρινή αλλαγή στη σελίδα.";get('msg').textContent=message||''}
+function go(i){tab=i;render()}
+function changeDate(d){if(d){draft=[];date=d;render()}}
+function picker(){return '<div class="day"><strong>Ημερομηνία</strong><input aria-label="Ημερομηνία" type="date" value="'+date+'" onchange="changeDate(this.value)"></div>'}
+function row(a,b){return '<div class="row">'+a+b+'</div>'}
+function item(n,i='◇'){return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
+function modalForm(t,f,fn){get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
+get('form').onsubmit=e=>{e.preventDefault();if(submit(new FormData(e.target))!==false)get('modal').close()};
+tabs.push('Στατιστικά');
+titles.push('Στατιστικά διμοιρίας');
+subs.push('Μετρούν μόνο οι εργασίες που εκτελέστηκαν.');
+let draft=[],searchName='',order='total';
+function initGroups(){
+  if(db.groups)return;
+  db.groups=Array.from({length:4},(_,i)=>({id:uid(),n:(i+1)+'η ομάδα',lead:''}));
+  db.people.forEach((p,i)=>{
+    const g=db.groups[Math.floor(i*4/db.people.length)];
+    p.group=g.id;
+
+  });
+  persist();
+}
+initGroups();
+function groupOptions(id){
+  return db.groups.map(g=>'<option value="'+g.id+'" '+(g.id===id?'selected':'')+'>'+esc(g.n)+'</option>').join('');
+}
+function groupForm(id){
+  const g=db.groups.find(x=>x.id===id);
+  const members=g?db.people.filter(p=>p.group===id):[];
+  modalForm('Ομάδα και ομαδάρχης','<label>Όνομα ομάδας<input name="name" required value="'+esc(g?.n||'')+'"></label>'+
+    (g?'<label>Ομαδάρχης<select name="lead"><option value="">Χωρίς ομαδάρχη</option>'+options(members)+'</select></label>':'')+
+    (g&&!members.length&&db.groups.length>1?'<button type="button" id="removeGroup">Διαγραφή κενής ομάδας</button>':''),f=>{
+      const n=f.get('name').trim();
+      if(!n||db.groups.some(x=>x!==g&&x.n===n)){alert('Δώσε διαφορετικό όνομα ομάδας.');return false}
+      if(g)Object.assign(g,{n,lead:f.get('lead')||''});
+      else db.groups.push({id:uid(),n,lead:''});
+      save();
+    });
+  if(g)get('form').elements.lead.value=g.lead||'';
+  if(get('removeGroup'))get('removeGroup').onclick=()=>{
+    db.groups=db.groups.filter(x=>x!==g);get('modal').close();save();
+  };
+}
+const stateLabels={pending:'Ανατέθηκε',done:'Εκτελέστηκε',missed:'Δεν έγινε'};
+const done=l=>!l.state||l.state==='done';
+const credited=()=>db.logs.filter(done);
+const activeJobs=d=>db.logs.filter(l=>l.d===d&&l.state!=='missed');
+function statusMenu(l){
+  return '<select aria-label="Εκτέλεση · '+esc(person(l.p))+'" onchange="markJob(\''+l.id+'\',this.value)">'+
+    Object.entries(stateLabels).map(([v,n])=>'<option value="'+v+'" '+((l.state||'done')===v?'selected':'')+'>'+n+'</option>').join('')+'</select>';
+}
+function markJob(id,state){
+  const job=db.logs.find(l=>l.id===id);
+  if(job&&Object.hasOwn(stateLabels,state)){job.state=state;save()}
+}
+function finishDay(){
+  const pending=daylogs().filter(l=>l.state==='pending');
+  if(!pending.length||!confirm('Εκτελέστηκαν και οι '+pending.length+' εκκρεμείς αναθέσεις;'))return;
+  pending.forEach(l=>l.state='done');save('Ενημερώθηκαν τα στατιστικά.');
+}
+function jobRow(l){
+  return '<div class="job"><div><strong>'+esc(person(l.p))+'</strong>'+
+    (l.extra?'<br><small>'+esc(l.n)+'</small>':'')+
+    (l.before?'<br><small>Στη θέση του '+esc(l.before)+'</small>':'')+
+    '</div><div class="tools">'+(draft.includes(l)?'':statusMenu(l))+
+    '<button class="mutedBtn" onclick="replaceOne(\''+l.id+'\')">Αλλαγή</button></div></div>';
+}
+function overview(){
+  const free=new Set(available().map(p=>p.id));
+  const pending=daylogs().filter(l=>l.state==='pending').length;
+  const older=db.logs.filter(l=>l.state==='pending'&&l.d<date).length;
+  return '<section class="card overview">'+picker()+
+    '<div class="metrics">'+[['Δύναμη',db.people.length],['Διαθέσιμοι',free.size],['Εξαιρέσεις',db.people.length-free.size]].map(([label,n])=>'<div><b>'+n+'</b>'+label+'</div>').join('')+'</div>'+
+    '<div class="groups">'+db.groups.map(g=>{
+      const list=db.people.filter(p=>p.group===g.id);
+      return '<div><strong>'+esc(g.n)+'</strong><b>'+list.filter(p=>free.has(p.id)).length+' / '+list.length+'</b><small>'+esc(person(g.lead))+'</small></div>';
+    }).join('')+'</div><div class="quick"><button class="dark" onclick="openPlan()">Καθαριότητες</button><button class="primary" onclick="extra()">＋ Έκτακτη αγγαρεία</button><button onclick="bulk()">Εξαιρέσεις</button><button onclick="go(4)">Στατιστικά</button></div>'+
+    (older?'<button class="wide" onclick="go(3)">Εκκρεμούν '+older+' παλιότερες αναθέσεις · Ιστορικό</button>':'')+
+    (pending?'<button class="wide" onclick="finishDay()">Επιβεβαίωση όλων των εκκρεμών ('+pending+')</button>':'')+'</section>';
+}
+function openPlan(){
+  if(!currentPlan().length)generate();
+  get('plan')?.scrollIntoView?.({behavior:'smooth'});
+}
+function bulk(){
+  if(!db.people.length){go(1);addPeople();return}
+  modalForm('Μαζικές εξαιρέσεις','<div class="quick"><label>Από<input required type="date" name="start" value="'+date+'"></label><label>Έως και<input required type="date" name="end" value="'+date+'"></label></div>'+
+    '<label>Κατάσταση<select name="status">'+reasons.map(r=>'<option '+(r==='ΕΥ'?'selected':'')+'>'+r+'</option>').join('')+'</select></label>'+
+    '<small>Η επιλογή αντικαθιστά την κατάσταση στις συγκεκριμένες ημέρες. «Διαθέσιμος» για άρση εξαίρεσης.</small>'+
+    db.groups.map(g=>'<h3>'+esc(g.n)+'</h3>'+db.people.filter(p=>p.group===g.id).map(p=>'<label><input class="check" type="checkbox" name="ids" value="'+p.id+'"> '+esc(p.n)+'</label>').join('')).join(''),f=>{
+      const ids=f.getAll('ids'),a=Date.parse(f.get('start')),b=Date.parse(f.get('end'));
+      if(!ids.length||!Number.isFinite(a+b)||b<a||b-a>366*86400000){alert('Διάλεξε άτομα και έγκυρο διάστημα έως ένα έτος.');return false}
+      for(let t=a;t<=b;t+=86400000){
+        const d=new Date(t).toISOString().slice(0,10);
+        for(const id of ids)setStatus(id,f.get('status'),d,true);
+      }
+      date=f.get('start');save('Ενημερώθηκαν '+ids.length+' άτομα.');
+    });
+}
+function memberInfo(p){
+  const group=db.groups.find(g=>g.id===p.group);
+  const jobs=db.logs.filter(l=>l.p===p.id||l.beforeId===p.id).sort((a,b)=>b.d.localeCompare(a.d));
+  const work=jobs.filter(l=>l.p===p.id&&done(l));
+  return '<p>'+esc(group?.n)+' · Ομαδάρχης '+esc(person(group?.lead))+'</p><p>Σύνολο '+work.length+' · Τουαλέτες '+work.filter(l=>isToilet(l.n)).length+' · Έκτακτες '+work.filter(l=>l.extra).length+'</p>'+
+    '<details><summary>Ιστορικό · '+(work.length?'Τελευταία εργασία '+esc(format(work[0].d)):'Καμία εκτέλεση')+'</summary>'+
+    jobs.map(l=>row(esc(format(l.d)),esc(l.n)+' · '+(l.p!==p.id?'Αντικαταστάθηκε':stateLabels[l.state||'done']))).join('')+'</details>';
+}
+function archiveList(){
+  if(!db.archived?.length)return '';
+  return '<details class="team"><summary>Αρχείο μελών ('+db.archived.length+')</summary>'+
+    db.archived.map((p,i)=>row(esc(p.n),'<button onclick="bringBack('+i+')">Επαναφορά</button>')).join('')+'</details>';
+}
+function bringBack(index){
+  const p=db.archived[index];
+  if(db.people.some(x=>x.n.toLowerCase()===p.n.toLowerCase())){alert('Υπάρχει ενεργό μέλος με αυτό το όνομα. Άλλαξε πρώτα το όνομά του.');return}
+  modalForm('Επαναφορά μέλους','<p>'+esc(p.n)+'</p><label>Ομάδα<select name="group">'+groupOptions(p.group)+'</select></label>',f=>{
+    p.group=f.get('group');db.people.push(p);db.archived.splice(index,1);searchName='';save();
+  });
+}
+function baseline(){
+  const ids=new Set(db.people.map(p=>p.id));
+  const work=credited().filter(l=>ids.has(l.p)&&l.d<=date);
+  const mean=type=>Math.floor((work.filter(l=>type==='base'||isToilet(l.n)).length+db.people.reduce((sum,p)=>sum+(p[type]||0),0))/Math.max(1,ids.size));
+  return {base:mean('base'),wcBase:mean('wcBase')};
+}
+function loadRank(p,history,toilets){
+  const total=history.length+(p.base||0);
+  if(!toilets)return [total];
+  const rank=toiletRank(history);
+  rank[0]+=p.wcBase||0;
+  rank[2]=total;
+  return rank;
+}
+function extraPool(d,scope,unused){
+  return eligible(d).filter(p=>(scope==='all'||scope==='each'||p.group===scope)&&
+    (!unused||!activeJobs(d).some(l=>l.p===p.id)));
+}
+function updateCount(){
+  const f=get('form').elements;
+  const pool=extraPool(f.d.value,f.scope.value,f.unused.checked);
+  const each=f.scope.value==='each';
+  f.k.readOnly=each;
+  f.k.max=each?db.groups.length:pool.length;
+  f.k.value=each?db.groups.length:Math.max(1,Math.min(Number(f.k.value)||1,pool.length));
+  get('capacity').textContent='Διαθέσιμοι για επιλογή · '+pool.length;
+}
+
+function editMember(id){
+  const p=db.people.find(x=>x.id===id);
+  function detach(){for(const g of db.groups)if(g.lead===id)g.lead=''}
+  modalForm('Καρτέλα μέλους',memberInfo(p)+'<label>Όνομα<input name="name" required value="'+esc(p.n)+'"></label><label>Μετακίνηση σε ομάδα<select name="group">'+groupOptions(p.group)+'</select></label><button type="button" id="removePerson">Αρχειοθέτηση</button>',f=>{
+    const n=f.get('name').trim();
+    if(!n||db.people.some(x=>x!==p&&x.n.toLowerCase()===n.toLowerCase())){alert('Δώσε μοναδικό όνομα.');return false}
+    if(p.group!==f.get('group'))detach();
+    p.group=f.get('group');p.n=n;searchName='';save();
+  });
+  get('removePerson').onclick=()=>{
+    if(!confirm('Μεταφορά στο αρχείο; Οι παλιές αναθέσεις θα διατηρηθούν.'))return;
+    detach();
+    db.archived ||= [];db.archived.push(p);
+    for(const l of db.logs)if(l.p===id)l.former=p.n;
+    db.people=db.people.filter(x=>x!==p);
+    for(const d in db.away)db.away[d]=db.away[d].filter(x=>x!==id);
+    for(const day of Object.values(db.reasons||{}))delete day[id];
+    get('modal').close();save();
+  };
+}
+function groupList(){
+  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+  return db.groups.map(g=>{
+    const all=db.people.filter(p=>p.group===g.id);
+    const members=all.filter(p=>normalize(p.n).includes(normalize(searchName)));
+    if(searchName&&!members.length)return '';
+    return '<section class="team"><div class="line"><h3>'+esc(g.n)+' · '+all.length+'</h3><button class="mutedBtn" onclick="groupForm(\''+g.id+'\')">Ρυθμίσεις ομάδας</button></div><small>Ομαδάρχης · '+esc(person(g.lead))+'</small>'+members.map(memberRow).join('')+'</section>';
+  }).join('')||'<p>Δεν βρέθηκε όνομα.</p>';
+}
+function newRoster(){
+  if(temporary){alert('Η τοπική αποθήκευση δεν είναι διαθέσιμη.');return}
+  if(!confirm('Νέα κενή λίστα; Θα αδειάσουν ονόματα, ομαδάρχες, αρχείο μελών, εξαιρέσεις και ιστορικό. Θα αποθηκευτεί αντίγραφο της προηγούμενης λίστας στη συσκευή.'))return;
+  try{
+    localStorage.setItem(key+'-previous',JSON.stringify(db));
+    const next={version:2,people:[],logs:[],away:{},tasks:db.tasks,groups:db.groups.map(g=>({...g,lead:''}))};
+    localStorage.setItem(key,JSON.stringify(next));
+    location.reload();
+  }catch{alert('Δεν υπήρχε χώρος για ασφαλή αλλαγή λίστας.')}
+}
+function previousRoster(){
+  if(!confirm('Να ανταλλάξεις την τρέχουσα και την προηγούμενη λίστα;'))return;
+  try{
+    const old=localStorage.getItem(key+'-previous');
+    if(!old)return;
+    JSON.parse(old);
+    localStorage.setItem(key+'-previous',JSON.stringify(db));
+    localStorage.setItem(key,old);
+    location.reload();
+  }catch{alert('Η επαναφορά απέτυχε.')}
+}
+function roster(){
+  let previous=false;
+  try{previous=!!localStorage.getItem(key+'-previous')}catch{}
+
+  return '<section class="card"><div class="line"><h2>Διμοιρία · '+db.people.length+'</h2><div class="tools"><button onclick="groupForm()">＋ Ομάδα</button><button onclick="bulk()">Εξαιρέσεις</button><button class="primary" onclick="addPeople()">＋ Ονόματα</button></div></div>'+picker()+exclusions()+
+  '<p class="hint">Πάτησε όνομα για αλλαγή ή μετακίνηση. Οι εξαιρέσεις ισχύουν για την επιλεγμένη ημέρα.</p><input type="search" style="width:100%" placeholder="Αναζήτηση ονόματος" value="'+esc(searchName)+'" oninput="searchName=this.value;get(\'teams\').innerHTML=groupList()"><div id="teams">'+groupList()+'</div>'+archiveList()+'<div class="tools team">'+
+    (db.people.length||db.logs.length||db.archived?.length?'<button onclick="newRoster()">Νέα κενή λίστα</button>':'')+
+    (previous?'<button onclick="previousRoster()">Προηγούμενη λίστα</button>':'')+'</div></section>';
+}
+function currentPlan(){return draft.length&&draft[0].d===date?draft:planned()}
+function finalize(){
+  if(!draft.length||draft[0].d!==date||planned().length)return;
+  if(draft.length<db.tasks.reduce((sum,t)=>sum+t.k,0)&&!confirm('Υπάρχουν κενές θέσεις. Να αποθηκευτεί η μερική κατανομή;'))return;
+  db.logs.push(...draft.map(l=>({...l,state:'pending'})));save('Η κατανομή οριστικοποιήθηκε.');
+}
+function replaceOne(id){
+  const slot=currentPlan().find(l=>l.id===id)||daylogs().find(l=>l.id===id);
+  const plan=slot.extra?daylogs().filter(l=>l.batch===slot.batch&&l.extra):currentPlan();
+  const pool=available().filter(p=>!plan.some(l=>l.p===p.id));
+  const history=credited().filter(l=>l.d<=date).reverse().sort((a,b)=>b.d.localeCompare(a.d));
+  const ranked=pool.map(p=>{
+    const work=history.filter(l=>l.p===p.id);
+    return {p,rank:loadRank(p,work,isToilet(slot.n))};
+  }).sort(rankCandidates);
+  if(!ranked.length){alert('Δεν υπάρχει διαθέσιμο άτομο χωρίς ανάθεση.');return}
+  modalForm('Αντικατάσταση','<p>'+esc(slot.n)+' · '+esc(person(slot.p))+'</p><label>Προτεινόμενος αντικαταστάτης<select name="person">'+options(ranked.map(x=>x.p))+'</select></label>',f=>{
+    if(!draft.includes(slot)){slot.before=person(slot.p);slot.beforeId=slot.p;slot.state='pending'}
+    slot.p=f.get('person');
+    if(draft.includes(slot))render();else save('Η αλλαγή αποθηκεύτηκε.');
+  });
+}
+function planView(){
+  const plan=currentPlan();
+  if(!plan.length)return db.tasks.map(t=>row(item(t.n),'<span class="pill">'+t.k+' άτ.</span>')).join('');
+  return [...new Set(plan.map(l=>l.task))].map(id=>{
+    const list=plan.filter(l=>l.task===id);
+    return '<section class="team"><h3>'+esc(list[0].n)+' · '+list.length+'</h3>'+list.map(jobRow).join('')+'</section>';
+  }).join('');
+}
+function planActions(){
+  if(currentPlan()===draft)return '<button class="dark wide" onclick="finalize()">Οριστικοποίηση αναθέσεων</button><button class="wide" onclick="draft=[];render()">Απόρριψη προεπισκόπησης</button>';
+  if(planned().length)return '<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
+  return '<button class="dark wide" onclick="generate()">'+(db.people.length?'Αυτόματη κατανομή · Προεπισκόπηση':'Προσθήκη ονομάτων')+'</button>';
+}
+async function copyPlan(){
+  const groups=new Map();
+  for(const l of activeJobs(date)){
+    const n=(l.extra?'Έκτακτο · ':'')+l.n;
+    if(!groups.has(n))groups.set(n,[]);
+    groups.get(n).push(person(l.p));
+  }
+  const text=['Καθαριότητες · '+format(date),...[...groups].map(([n,names])=>n+' — '+names.join(', '))].join('\n\n');
+  try{await navigator.clipboard.writeText(text);get('msg').textContent='Το πρόγραμμα αντιγράφηκε.'}
+  catch{modalForm('Αντιγραφή κειμένου','<textarea id="copyText" style="width:100%" rows="10" readonly>'+esc(text)+'</textarea>',()=>true);get('copyText').select()}
+}
+function stats(){
+  const data=db.people.map(p=>{
+    const logs=credited().filter(l=>l.p===p.id);
+    return {name:p.n,total:logs.length,toilets:logs.filter(l=>isToilet(l.n)).length,extra:logs.filter(l=>l.extra).length};
+  });
+  data.sort((a,b)=>(order==='name'?0:b[order]-a[order])||a.name.localeCompare(b.name,'el'));
+  const columns={name:'Όνομα',total:'Σύνολο',toilets:'Τουαλέτες',extra:'Έκτακτα'};
+  return '<section class="card"><label>Ταξινόμηση<select onchange="order=this.value;render()">'+Object.entries(columns).map(([k,n])=>'<option value="'+k+'" '+(order===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div style="overflow:auto"><table><thead><tr>'+Object.values(columns).map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+data.map(x=>'<tr>'+Object.keys(columns).map(k=>'<td>'+esc(x[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
+}
+function backup(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'seira2',demo:false,db})],{type:'application/json'}));
+  a.download='Seira-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function restore(file){
+  if(!file)return;
+  try{
+    const pack=JSON.parse(await file.text()),data=pack.db;
+    if(pack.kind!=='seira2'||pack.demo!==false)throw Error('Επίλεξε αντίγραφο της πραγματικής λίστας.');
+    const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9-]+$/.test(id);
+    for(const list of [data.groups,data.people,data.logs,data.tasks]){
+      if(!Array.isArray(list)||list.some(x=>!validId(x.id)||typeof x.n!=='string')||new Set(list.map(x=>x.id)).size!==list.length)throw Error();
+    }
+    if(data.archived&&(!Array.isArray(data.archived)||data.archived.some(p=>!validId(p.id)||typeof p.n!=='string')))throw Error();
+    if(!data.groups.length||data.people.some(p=>!data.groups.some(g=>g.id===p.group))||
+      data.logs.some(l=>!validId(l.p)||!/^\d{4}-\d{2}-\d{2}$/.test(l.d))||
+      data.tasks.some(t=>!Number.isInteger(t.k)||t.k<1||t.k>100)||
+      !data.away||!Object.values(data.away).every(Array.isArray))throw Error();
+    if(!confirm('Αντικατάσταση της τρέχουσας λίστας και του ιστορικού με το αντίγραφο;'))return;
+    localStorage.setItem(key,JSON.stringify(data));location.reload();
+  }catch(e){alert(e.message?.startsWith('Επίλεξε')?e.message:'Αποτυχία επαναφοράς. Έλεγξε το αρχείο και την τοπική αποθήκευση.')}
+}
+function theme(dark){
+  document.documentElement.classList.toggle('night',dark);
+  try{localStorage.setItem('seira-night',dark?'1':'0')}catch{}
+}
+try{theme(localStorage.getItem('seira-night')!=='0')}catch{}
+
+function addPeople(){modalForm('Προσθήκη ονομάτων','<label>Ομάδα<select name="group"><option value="">Ισομερής κατανομή</option>'+groupOptions()+'</select></label><label>Ένα όνομα ανά γραμμή<textarea name="names" rows="5" required placeholder="π.χ. Νίκος Π."></textarea></label>',f=>{let count=0;const initial=baseline();for(const s of f.get('names').split(/[\n,]/)){const n=s.trim();if(n&&!db.people.some(p=>p.n.toLocaleLowerCase('el')===n.toLocaleLowerCase('el'))){const size=g=>db.people.filter(p=>p.group===g.id).length;
+ const group=f.get('group')||[...db.groups].sort((a,b)=>size(a)-size(b))[0].id;
+ db.people.push({id:uid(),n,group,...initial});count++}}save('Νέα ονόματα: '+count)})}
+function taskForm(id){const t=db.tasks.find(t=>t.id===id);modalForm(t?'Επεξεργασία εργασίας':'Νέα εργασία','<label>Εργασία<input required name="n" value="'+esc(t?.n||'')+'"></label><label>Άτομα ανά κατανομή<input required type="number" min="1" max="100" name="k" value="'+(t?.k||1)+'"></label>',f=>{const n=f.get('n').trim();if(!n)return false;const v={n,k:Number(f.get('k'))};if(t)Object.assign(t,v);else db.tasks.push({id:uid(),...v});save('Η εργασία αποθηκεύτηκε.')})}
+function eligible(d){return db.people.filter(p=>!(db.away[d]||[]).includes(p.id))}
+function toiletRank(history){
+  const visits=history.filter(l=>isToilet(l.n));
+  const lastDuty=history.find(l=>!l.extra || isToilet(l.n));
+  const repeated=Number(Boolean(lastDuty && isToilet(lastDuty.n)));
+  return [visits.length,repeated,history.length,Date.parse(visits[0]?.d)||0];
+}
+function chooseExtra(d,n,k,scope='all',unused=false){
+  const past=credited().filter(l=>l.d<=d).reverse().sort((a,b)=>b.d.localeCompare(a.d));
+  const scores=extraPool(d,scope,unused).map(p=>{
+    const work=past.filter(l=>l.p===p.id);
+    const rank=loadRank(p,work,isToilet(n));
+    rank.push(activeJobs(d).filter(l=>l.p===p.id).length,Math.random());
+    return {p,rank};
+  }).sort(rankCandidates);
+  if(scope==='each')return db.groups.map(g=>scores.find(x=>x.p.group===g.id)?.p.id).filter(Boolean);
+  return scores.slice(0,k).map(s=>s.p.id);
+}
+function extra(afterTraining=false){
+  if(!db.people.length){go(1);addPeople();return}
+  modalForm('Έκτακτη αγγαρεία',
+    '<label>Τι δουλειά προέκυψε;<input required name="n" list="jobs" value="Έκτακτη αγγαρεία" onfocus="this.select()"><datalist id="jobs"><option value="Καθαριότητα μετά την εκπαίδευση"><option value="Μεταφορά υλικών"><option value="Τουαλέτες"></datalist></label><small>Για να μετρήσει και στη σειρά για τουαλέτες, γράψε «Τουαλέτες» ή «WC».</small>'+
+    '<label>Ημερομηνία<input required type="date" name="d" value="'+date+'" oninput="extraFields()"></label>'+
+    '<label>Καταχώριση<select name="mode" onchange="extraFields()"><option value="auto">Αυτόματη δίκαιη επιλογή</option><option value="manual">Καταχωρίζω όσους πήγαν</option></select></label>'+
+    '<div id="extraFields"></div><p role="status" id="extraError"></p>',f=>{
+      const n=f.get('n').trim(),d=f.get('d'),k=Number(f.get('k'));
+      if(!n){get('extraError').textContent='Γράψε τη δουλειά που προέκυψε.';return false}
+      let group=f.getAll('members');
+      if(f.get('mode')==='auto'){
+        if(!Number.isInteger(k)||k<1||eligible(d).length<k){get('extraError').textContent='Έλεγξε το πλήθος και τη διαθεσιμότητα.';return false}
+        group=chooseExtra(d,n,k,f.get('scope'),f.has('unused'));
+        if(group.length!==k){get('extraError').textContent='Δεν επαρκούν τα διαθέσιμα άτομα για αυτή την επιλογή.';return false}
+      }
+      if(!group.length){get('extraError').textContent='Διάλεξε τουλάχιστον ένα άτομο.';return false}
+      const batch=uid(),state=f.get('mode')==='auto'?'pending':'done';
+      db.logs.push(...group.map(p=>({id:uid(),p,n,d,extra:true,batch,state})));
+      date=d;tab=0;save('Έκτακτη ομάδα: '+group.map(person).join(', '));
+    });
+  if(afterTraining)get('form').elements.n.value='Καθαριότητα μετά την εκπαίδευση';
+  extraFields();
+}
+function extraFields(){
+  const f=get('form').elements,people=eligible(f.d.value);
+  get('extraError').textContent='';
+  get('extraFields').innerHTML=f.mode.value==='auto'?
+    '<label>Από πού;<select name="scope" onchange="updateCount()"><option value="all">Όλη η διμοιρία</option><option value="each">Ένας ανά ομάδα</option>'+groupOptions()+'</select></label>'+
+    '<label><input class="check" type="checkbox" name="unused" onchange="updateCount()"> Μόνο χωρίς ανάθεση σήμερα</label>'+
+    '<label>Άτομα<input name="k" type="number" min="1" max="'+people.length+'" required value="2"></label><div class="tools">'+[2,3,4,5].map(k=>'<button type="button" onclick="this.form.elements.k.value='+k+';updateCount()">'+k+'</button>').join('')+'</div><small id="capacity">Διαθέσιμοι · '+people.length+'</small>':
+    '<fieldset><legend>Ποιοι πήγαν;</legend>'+db.people.map(p=>'<label><input class="check" type="checkbox" name="members" value="'+p.id+'"> '+esc(p.n)+'</label>').join('')+'</fieldset>';
+}
+
+const reasons=['Διαθέσιμος','ΕΥ','ΣΤΕΠ','Άδεια','Άλλη απασχόληση','Άλλο'];
+function statusFor(id){
+  if(!(db.away[date]||[]).includes(id))return reasons[0];
+  return db.reasons?.[date]?.[id] || 'Άλλο';
+}
+function setStatus(id,value,d=date,silent=false){
+  const excluded=new Set(db.away[d]||[]);
+  db.reasons ||= {};
+  db.reasons[d] ||= {};
+  if(value===reasons[0]){
+    excluded.delete(id);
+    delete db.reasons[d][id];
+  }else{
+    excluded.add(id);
+    db.reasons[d][id]=value;
+  }
+  db.away[d]=[...excluded];
+  if(!silent)save();
+}
+function exclusions(){
+  const absent=db.people.filter(p=>statusFor(p.id)!==reasons[0]);
+  if(!absent.length)return '';
+  const conflicts=absent.filter(p=>activeJobs(date).some(l=>l.p===p.id&&l.state==='pending'));
+  const rows=absent.map(p=>row(esc(p.n),'<span class="pill">'+esc(statusFor(p.id))+'</span>')).join('');
+  const warning=conflicts.length?'<p role="alert" style="color:#873609">Στην αποθηκευμένη κατανομή βρίσκονται ακόμη οι εξής: '+conflicts.map(p=>esc(p.n)).join(', ')+'. Πάτησε «Αλλαγή» δίπλα στο όνομα στο πρόγραμμα.</p>':'';
+  return '<div style="margin:16px 0"><h3>Εξαιρέσεις ημέρας ('+absent.length+')</h3>'+warning+rows+'</div>';
+}
+function memberRow(p){
+  const status=statusFor(p.id);
+  const logs=credited().filter(l=>l.p===p.id);
+  const count=logs.filter(l=>isToilet(l.n)).length;
+  const labels=reasons.map(reason=>'<option '+(reason===status?'selected':'')+'>'+reason+'</option>').join('');
+  const name='<div><button class="editName" onclick="editMember(\''+p.id+'\')">'+esc(p.n)+'</button><br><small>Σύνολο '+logs.length+' · Έκτακτες '+logs.filter(l=>l.extra).length+' · Τουαλέτες '+count+'</small></div>';
+  const select='<select aria-label="Διαθεσιμότητα για '+esc(p.n)+'" data-member="'+p.id+'" onchange="setStatus(this.dataset.member,this.value)" style="flex:none;max-width:48%;background:'+(status===reasons[0]?'#eff7ef':'#fff0ce')+'">'+labels+'</select>';
+  return row(name,select);
+}
+function isToilet(name){
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().startsWith('ΤΟΥΑΛΕΤ') || /^wc$/i.test(name.trim());
+}
+function sameDuty(log,task){
+  return !log.extra && (log.task===task.id || log.n===task.n || (isToilet(task.n)&&isToilet(log.n)));
+}
+function rankCandidates(a,b){
+  for(let i=0;i<a.rank.length;i++){
+    const difference=a.rank[i]-b.rank[i];
+    if(difference)return difference;
+  }
+  return 0;
+}
+function generate(){
+  if(planned().length)return;
+  if(!db.people.length){go(1);addPeople();return}
+  const pool=available();
+  if(!pool.length||!db.tasks.length){
+    get('msg').textContent='Χρειάζεται τουλάχιστον ένα διαθέσιμο άτομο και μία εργασία.';
+    return;
+  }
+  const added=[];
+  const tasks=[...db.tasks].sort((a,b)=>Number(isToilet(b.n))-Number(isToilet(a.n)));
+  const members=pool.map(p=>{
+    const history=credited().filter(l=>l.p===p.id && l.d<=date).reverse().sort((a,b)=>b.d.localeCompare(a.d));
+    return {p,history,last:history.find(l=>!l.extra),today:0};
+  });
+  for(const task of tasks){
+    const toilets=isToilet(task.n);
+    const candidates=members.map(member=>{
+      const {history,last,today}=member;
+      const previous=history.filter(l=>sameDuty(l,task));
+      const repeat=Number(Boolean(last && sameDuty(last,task)));
+
+      // The toilet rotation takes precedence over total workload for these seats.
+      const rank=toilets
+        ? loadRank(member.p,history,true)
+        : [today,history.length+(member.p.base||0),Date.parse(history[0]?.d)||0,previous.length,repeat];
+      rank.push(Math.random());
+      return {member,rank};
+    }).sort(rankCandidates);
+    for(const {member} of candidates.slice(0,task.k)){
+      added.push({id:uid(),p:member.p.id,n:task.n,d:date,extra:false,task:task.id});
+      member.today++;
+    }
+  }
+draft=added;render();get('msg').textContent=(added.length<db.tasks.reduce((v,t)=>v+t.k,0)?'Μερική κάλυψη — τα διαθέσιμα άτομα δεν επαρκούν για όλες τις θέσεις.':'Προεπισκόπηση. Η οριστικοποίηση καταχωρίζει τις εργασίες.')}
+function removeLog(id){if(confirm('Να διαγραφεί η εγγραφή και να αφαιρεθεί από το σύνολο;')){db.logs=db.logs.filter(l=>l.id!==id);save()}}
+function render(){get('msg').textContent='';get('nav').innerHTML=tabs.map((n,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+n+'</button>').join('');get('title').textContent=titles[tab];get('sub').textContent=subs[tab];let html='';
+if(tab===0){let lines=planView();
+html=overview()+'<div class="grid"><section id="plan" class="card"><div class="line"><h2>Βασικές καθαριότητες</h2><span class="pill">'+(draft.length?'Προεπισκόπηση':planned().length?'Αποθηκευμένη':'Σε αναμονή')+'</span></div><p class="hint">Οι τουαλέτες έχουν δική τους σειρά. Επιβεβαίωσε ποιοι πήγαν για να μετρήσει η δουλειά στην επόμενη κατανομή.</p>'+lines+planActions()+'</section><aside><section class="card extra"><div class="icon">＋</div><h2>Έκτακτη αγγαρεία</h2><p class="hint">Δήλωσε πόσα άτομα χρειάζονται ή πέρασε τα ονόματα όσων πήγαν.</p><button class="primary" onclick="extra()">＋ Έκτακτη ομάδα</button><button class="wide" onclick="extra(true)">Μετά την εκπαίδευση</button></section><section class="card"><div class="line"><h3>Διαθέσιμα άτομα</h3><span class="pill">'+available().length+' / '+db.people.length+'</span></div><button class="wide" onclick="go(1)">Διαθεσιμότητα και εξαιρέσεις</button>'+exclusions()+'</section></aside></div>'}
+if(tab===0 && daylogs().some(l=>l.extra)){
+  html+='<section class="card"><h2>Έκτακτες δουλειές ημέρας</h2>'+daylogs().filter(l=>l.extra).map(jobRow).join('')+'</section>';
+}
+if(tab===1)html=roster();
+if(tab===4)html=stats();
+if(tab===2)html='<section class="card"><div class="line"><h2>Βασικές εργασίες</h2><button class="primary" onclick="taskForm()">＋ Εργασία</button></div>'+db.tasks.map(t=>row(item(t.n),'<div class="tools"><button onclick="taskForm(\''+t.id+'\')">'+t.k+' άτ. · Αλλαγή</button><button aria-label="Διαγραφή εργασίας" onclick="dropTask(\''+t.id+'\')">×</button></div>')).join('')+'</section>';
+if(tab===3){html='<section class="card"><div class="line"><h2>Καταχωρίσεις</h2><button class="primary" onclick="extra()">＋ Έκτακτη ομάδα</button></div>';for(const d of [...new Set(db.logs.map(l=>l.d))].sort().reverse()){html+='<h3 style="margin-top:20px">'+esc(format(d))+'</h3>'+db.logs.filter(l=>l.d===d).map(l=>row('<div><strong>'+esc(person(l.p))+'</strong><br>'+esc(l.n)+(l.before?' · αντί '+esc(l.before):'')+'</div>','<div class="actions">'+statusMenu(l)+'<button class="mutedBtn" aria-label="Διαγραφή εγγραφής" onclick="removeLog(\''+l.id+'\')">×</button></div>')).join('')}html+=(db.logs.length?'':'<p class="empty">Εδώ θα εμφανιστούν η πρώτη κατανομή και οι έξτρα δουλειές.</p>')+'</section>'}
+if(tab===0 && !planned().length && daylogs().some(l=>l.extra))html+='<button onclick="copyPlan()">Αντιγραφή έκτακτων</button>';
+if(tab===0 && db.people.length){
+  html+='<section class="card"><h2>Ομάδες · '+db.people.length+' άτομα</h2>'+db.groups.map(g=>'<h3 style="margin-top:16px">'+esc(g.n)+' · Ομαδάρχης '+esc(person(g.lead))+'</h3><div>'+db.people.filter(p=>p.group===g.id).map(p=>esc(p.n)).join(', ')+'</div>').join('')+'</section>';
+}
+if(tab===0&&!db.people.length)html='<section class="card"><h2>Πρόσθεσε τη διμοιρία σου</h2><p>Πέρασε ένα όνομα ανά γραμμή. Διάλεξε ομάδα ή ισομερή κατανομή.</p><button class="primary" onclick="go(1);addPeople()">＋ Ονόματα</button></section>'+html;
+get('view').innerHTML=html;
+if(tab===0&&draft.length)get('msg').textContent='Η προεπισκόπηση ακυρώνεται αν αλλάξεις ημερομηνία ή αποθηκεύσεις άλλες αλλαγές.';}
+function resetPlan(){if(confirm('Να ακυρωθεί η κατανομή αυτής της ημέρας; Οι έξτρα εργασίες διατηρούνται.')){db.logs=db.logs.filter(l=>l.d!==date||l.extra);save()}}
+function dropTask(id){if(confirm('Να αφαιρεθεί η εργασία από τις επόμενες κατανομές;')){db.tasks=db.tasks.filter(t=>t.id!==id);save()}}
+render();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => { get('offlineStatus').textContent='Έτοιμη για χρήση εκτός σύνδεσης.'; })
+    .catch(() => { get('offlineStatus').textContent='Η λειτουργία εκτός σύνδεσης δεν ενεργοποιήθηκε.'; });
+}
+</script></html>
