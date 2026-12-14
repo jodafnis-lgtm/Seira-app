@@ -8,7 +8,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 7px
 body{font-family:system-ui,sans-serif;background:#f3f6f5}header>div{padding-block:14px}.brand{gap:9px}.card,dialog{box-shadow:0 4px 16px #103d3208}.card{border-radius:19px}.hero,.night .hero{background:linear-gradient(112deg,#103e36,#146451);padding:24px 28px}.hero:after{width:48%;height:420px;right:-8%;top:-120px;background:repeating-radial-gradient(ellipse at center,transparent 0 11px,#c3ffbc26 12px 13px);transform:rotate(-30deg) scaleY(.65);mask-image:linear-gradient(90deg,transparent,black)}.hero small,.night .hero small{font-size:11px;letter-spacing:1.55px;color:#c7ef93}.hero p{display:block;font-size:14px}.hero h1{letter-spacing:-1px}.hero>*{position:relative;z-index:1}.glyph{vertical-align:middle;flex:none}nav button,.quick button,.start button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}nav button{font-size:14px;padding:10px}.night nav .on{background:#345749!important;color:#d4fc9e}.night .dark{background:#c7ef93!important}.night .primary{background:#265748!important;color:#dcffb6;border-color:#487464}.metrics div{background:#f2f6f5;padding:12px 3px;border-radius:13px}.metrics div:nth-child(2){background:#e2f5df;color:#176447}.night .metrics div{background:#122c25}.night .metrics div:nth-child(2){color:#c7ef93;background:#234b39}.metrics b{line-height:1.2;font-size:27px}.groups{margin:4px 0}.groups small:empty{display:none}.start{display:flex;align-items:center;gap:18px}.start .hint{margin:4px 0}.start button{margin-left:auto;white-space:nowrap}.start>.icon{width:52px;height:52px;border-radius:16px}.start>.icon svg{width:27px;height:27px}.start button,.extra button.primary{min-height:46px}.extra button.primary{width:100%}.extra{border-top:1px solid #81998966}.extra .icon{color:#295c34}.night .extra .icon{color:#c7ef93}.overview summary{font-weight:600;font-size:14px}.overview details{margin-top:8px}.quick{margin-top:12px}.day{margin-top:0}.day strong{font-size:14px}.item .icon{color:#24785e;background:#e6f4ee}.night .item .icon{background:#254b40;color:#bef4d6}.notice:not(:empty){position:fixed;bottom:94px;left:50%;transform:translateX(-50%);border-radius:12px;padding:12px 18px;background:#163b31;color:white;z-index:8;width:max-content;max-width:92%;box-shadow:0 4px 24px #0003;pointer-events:none}.notice:empty{min-height:0}button:active{transform:scale(.98)}.theme{padding:8px;border-radius:50%;line-height:1}.night .theme{color:#d5faac}.brand{white-space:nowrap}h2{font-size:20px}.grid>*{min-width:0}.card{overflow-x:auto}
 @media(max-width:940px){nav button{flex-direction:column;gap:4px;font-size:12px;padding:7px}.quick button{font-size:13px;padding:8px 4px}}
 @media(max-width:760px){header>div{display:flex;justify-content:space-between;padding:9px 16px}.brand img{width:33px;height:33px}.hero{margin:0 0 12px}.hero,.night .hero{padding:15px 17px}.hero p{font-size:13px;max-width:85%}.hero h1{line-height:1.27;margin:4px 0}.hero:after{width:65%}.start{display:grid;grid-template-columns:auto 1fr;gap:12px}.start button{grid-column:1/-1;width:100%}.start>.icon{width:42px;height:42px}.hint{font-size:14px}h2{font-size:18px}.card{margin-bottom:12px;padding:16px}header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 3px calc(6px + env(safe-area-inset-bottom))}nav button{font-size:clamp(9px,2.7vw,12px);padding:6px 0}.quick button{font-size:13px}.metrics{gap:6px}.metrics div{font-size:12px}.day{padding:7px}.row{flex-wrap:wrap}.item{gap:7px}.overview .day input{max-width:59%}.actions{max-width:100%}.tools{gap:6px}.tools button{padding:9px}.groups b{display:inline;float:right}.night .hero small,.hero small{font-size:10px}dialog{padding:18px}}
-</style><header><div><span class="brand"><img src="./favicon.svg" width="38" height="38" alt="">Σειρά</span><nav id="nav"></nav><button class="theme" aria-label="Αλλαγή φωτεινού ή σκούρου θέματος" onclick="theme(!document.documentElement.classList.contains('night'))">☀</button></div></header><main><div id="mode" class="line"></div><div role="alert" id="storageWarning" hidden style="background:#fff0c7;padding:12px;border-radius:10px"></div><section class="hero"><small>ΚΑΘΑΡΙΟΤΗΤΕΣ ΔΙΜΟΙΡΙΑΣ</small><h1 id="title"></h1><p id="sub"></p></section><div id="view">Κατέβασε το αρχείο και άνοιξέ το με Chrome ή Edge για να εμφανιστεί το πρόγραμμα.</div><div class="notice" role="status" id="msg"></div><div class="tools"><button onclick="transfer()">Μεταφορά σε άλλο κινητό</button><button onclick="backup()">Λήψη backup</button><button onclick="get('restoreFile').click()">Επαναφορά</button><input hidden type="file" id="restoreFile" accept=".json" onchange="restore(this.files[0]);this.value=''"></div><footer><span id="offlineStatus"></span> Τα στοιχεία αποθηκεύονται στον συγκεκριμένο περιηγητή.</footer></main><dialog id="modal"><form id="form"><div class="line"><h2 id="mt"></h2><button type="button" aria-label="Κλείσιμο" onclick="modal.close()">×</button></div><div id="fields"></div><button class="dark wide">Αποθήκευση</button></form></dialog><script>
+</style><header><div><span class="brand"><img src="./favicon.svg" width="38" height="38" alt="">Σειρά</span><nav id="nav"></nav><button class="theme" aria-label="Αλλαγή φωτεινού ή σκούρου θέματος" onclick="theme(!document.documentElement.classList.contains('night'))">☀</button></div></header><main><div id="mode" class="line"></div><div role="alert" id="storageWarning" hidden style="background:#fff0c7;padding:12px;border-radius:10px"></div><section class="hero"><small>ΚΑΘΑΡΙΟΤΗΤΕΣ ΔΙΜΟΙΡΙΑΣ</small><h1 id="title"></h1><p id="sub"></p></section><div id="view">Κατέβασε το αρχείο και άνοιξέ το με Chrome ή Edge για να εμφανιστεί το πρόγραμμα.</div><div class="notice" role="status" id="msg"></div><div class="tools"><button onclick="backup()">Λήψη backup</button><button onclick="get('restoreFile').click()">Επαναφορά</button><input hidden type="file" id="restoreFile" accept=".json" onchange="restore(this.files[0]);this.value=''"></div><footer><span id="offlineStatus"></span> Η κοινή λίστα ενημερώνεται όταν υπάρχει σύνδεση.</footer></main><dialog id="modal"><form id="form"><div class="line"><h2 id="mt"></h2><button type="button" aria-label="Κλείσιμο" onclick="modal.close()">×</button></div><div id="fields"></div><button class="dark wide">Αποθήκευση</button></form></dialog><script>
 'use strict';
 const get=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>typeof crypto!=='undefined' && typeof crypto.randomUUID==='function' ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),today=()=>new Date().toLocaleDateString('sv-SE'),tabs=['Πρόγραμμα','Διμοιρία','Εργασίες','Ιστορικό'],titles=['Πρόγραμμα ημέρας','Η διμοιρία μου','Εργασίες καθαριότητας','Ιστορικό εργασιών'],subs=['Έλεγξε ποιοι είναι διαθέσιμοι και μοίρασε τις εργασίες.','Ονόματα, διαθεσιμότητα και σύνολο εργασιών.','Όρισε τις δουλειές και τα άτομα που χρειάζεται η καθεμία.','Όλες οι αναθέσεις και οι έξτρα δουλειές ανά ημέρα.'];
 let tab=0,date=today(),submit;
@@ -55,7 +55,7 @@ if(!db.version){
   db.version=2;persist();
 }
 const person=id=>db.people.find(p=>p.id===id)?.n||db.logs.find(l=>l.p===id&&l.former)?.former||'—',available=()=>db.people.filter(p=>!(db.away[date]||[]).includes(p.id)),daylogs=()=>db.logs.filter(l=>l.d===date),planned=()=>daylogs().filter(l=>!l.extra),format=d=>new Date(d+'T12:00').toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'}),options=arr=>arr.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join('');
-function save(message){draft=[];persist();render();if(temporary)message="Προσωρινή αλλαγή στη σελίδα.";get('msg').textContent=message||''}
+function save(message){draft=[];persist();window.dispatchEvent(new Event('saved'));render();if(temporary)message="Προσωρινή αλλαγή στη σελίδα.";get('msg').textContent=message||''}
 function glyph(i){
  const path=['M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5','M9 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 3q4 1 4 6','M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9','M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2','M4 20v-7m8 7V4m8 16V9','M3 12h18M12 3v18','M4 12h16M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0','M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13M9 15q0 2 2 3','M3 21h18M6 21V4h12v17M10 21V8h8M13 14h1','M2 5h20v14H2zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M4 21l12-12M6 19C0 5 15 7 21 3q1 18-15 16'];
  return '<svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+path[i]+'"/></svg>'
@@ -65,7 +65,7 @@ function changeDate(d){if(d){draft=[];date=d;render()}}
 function picker(){return '<div class="day"><strong>Ημερομηνία</strong><input aria-label="Ημερομηνία" type="date" value="'+date+'" onchange="changeDate(this.value)"></div>'}
 function row(a,b){return '<div class="row">'+a+b+'</div>'}
 function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/γήπ/i.test(n)?9:/εξω/i.test(n)?10:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
-function modalForm(t,f,fn){get("form").querySelector(":scope > button").hidden=false;get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
+function modalForm(t,f,fn){get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
 get('form').onsubmit=e=>{e.preventDefault();if(submit(new FormData(e.target))!==false)get('modal').close()};
 tabs.push('Στατιστικά');
 titles.push('Στατιστικά διμοιρίας');
@@ -270,7 +270,7 @@ function groupList(){
     return '<section class="team"><div class="line"><h3>'+esc(g.n)+' · '+all.length+'</h3><button class="mutedBtn" onclick="groupForm(\''+g.id+'\')">Ρυθμίσεις ομάδας</button></div><small>Ομαδάρχης · '+esc(person(g.lead))+'</small>'+members.map(memberRow).join('')+'</section>';
   }).join('')||'<p>Δεν βρέθηκε όνομα.</p>';
 }
-function newRoster(){
+function newRoster(){if(localStorage.getItem('seira-share-1'))return alert('Η κοινή λίστα προστατεύεται από εκκαθάριση.');
   if(temporary){alert('Η τοπική αποθήκευση δεν είναι διαθέσιμη.');return}
   if(!confirm('Νέα κενή λίστα; Θα αδειάσουν ονόματα, ομαδάρχες, αρχείο μελών, εξαιρέσεις και ιστορικό. Θα αποθηκευτεί αντίγραφο της προηγούμενης λίστας στη συσκευή.'))return;
   try{
@@ -280,7 +280,7 @@ function newRoster(){
     location.reload();
   }catch{alert('Δεν υπήρχε χώρος για ασφαλή αλλαγή λίστας.')}
 }
-function previousRoster(){
+function previousRoster(){if(localStorage.getItem('seira-share-1')&&!confirm('Αυτό θα αλλάξει τη λίστα σε όλες τις συσκευές. Συνέχεια;'))return;
   if(!confirm('Να ανταλλάξεις την τρέχουσα και την προηγούμενη λίστα;'))return;
   try{
     const old=localStorage.getItem(key+'-previous');
@@ -356,24 +356,12 @@ function stats(){
   const columns={name:'Όνομα',total:'Σύνολο',toilets:'Τουαλέτες',extra:'Έκτακτα'};
   return '<section class="card"><label>Ταξινόμηση<select onchange="order=this.value;render()">'+Object.entries(columns).map(([k,n])=>'<option value="'+k+'" '+(order===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div style="overflow:auto"><table><thead><tr>'+Object.values(columns).map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+data.map(x=>'<tr>'+Object.keys(columns).map(k=>'<td>'+esc(x[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
 }
-function transfer(){
- modalForm('Μεταφορά σε άλλο κινητό','<p>1. Στείλε στον παραλήπτη το <a style="color:inherit" href="./">link της Σειράς</a> και το αντίγραφο με ιδιωτικό τρόπο.</p><p>2. Στο νέο κινητό ανοίγει τη Σειρά και επιλέγει <b>Επαναφορά</b> στο κάτω μέρος.</p><p class="empty">Το αρχείο περιέχει ονόματα, εξαιρέσεις και ιστορικό. Αντικαθιστά τα δεδομένα του παραλήπτη. Οι επόμενες αλλαγές δεν συγχρονίζονται.</p><button type="button" class="dark wide" onclick="shareCopy()">Κοινοποίηση αντιγράφου</button><button type="button" class="wide" onclick="backup()">Αποθήκευση αρχείου</button>',()=>false);
- get('form').querySelector(':scope > button').hidden=true
-}
-function copyFile(){return new File([JSON.stringify({kind:'seira2',demo:false,db})],'Seira-'+today()+'.json',{type:'application/json'})}
-async function shareCopy(){
- try{
-  const files=[copyFile()];
-  if(navigator.canShare?.({files})){await navigator.share({files,title:'Σειρά',text:location.origin+location.pathname});return}
- }catch(e){if(e.name==='AbortError')return}
- backup();alert('Αποστολή αρχείου μέσω του περιηγητή δεν υποστηρίζεται. Στείλε το αρχείο από τις Λήψεις μαζί με το link.')
-}
 function backup(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'seira2',demo:false,db})],{type:'application/json'}));
   a.download='Seira-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
-async function restore(file){
+async function restore(file){if(localStorage.getItem('seira-share-1')&&!confirm('Η επαναφορά θα αλλάξει την κοινή λίστα σε όλες τις συσκευές. Συνέχεια;'))return;
   if(!file)return;
   try{
     const pack=JSON.parse(await file.text()),data=pack.db;
@@ -563,4 +551,4 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     .then(() => { get('offlineStatus').textContent='Έτοιμη για χρήση εκτός σύνδεσης.'; })
     .catch(() => { get('offlineStatus').textContent='Η λειτουργία εκτός σύνδεσης δεν ενεργοποιήθηκε.'; });
 }
-</script></html>
+</script><script src="./sync.js"></script></html>
