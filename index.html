@@ -8,7 +8,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 7px
 body{font-family:system-ui,sans-serif;background:#f3f6f5}header>div{padding-block:14px}.brand{gap:9px}.card,dialog{box-shadow:0 4px 16px #103d3208}.card{border-radius:19px}.hero,.night .hero{background:linear-gradient(112deg,#103e36,#146451);padding:24px 28px}.hero:after{width:48%;height:420px;right:-8%;top:-120px;background:repeating-radial-gradient(ellipse at center,transparent 0 11px,#c3ffbc26 12px 13px);transform:rotate(-30deg) scaleY(.65);mask-image:linear-gradient(90deg,transparent,black)}.hero small,.night .hero small{font-size:11px;letter-spacing:1.55px;color:#c7ef93}.hero p{display:block;font-size:14px}.hero h1{letter-spacing:-1px}.hero>*{position:relative;z-index:1}.glyph{vertical-align:middle;flex:none}nav button,.quick button,.start button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}nav button{font-size:14px;padding:10px}.night nav .on{background:#345749!important;color:#d4fc9e}.night .dark{background:#c7ef93!important}.night .primary{background:#265748!important;color:#dcffb6;border-color:#487464}.metrics div{background:#f2f6f5;padding:12px 3px;border-radius:13px}.metrics div:nth-child(2){background:#e2f5df;color:#176447}.night .metrics div{background:#122c25}.night .metrics div:nth-child(2){color:#c7ef93;background:#234b39}.metrics b{line-height:1.2;font-size:27px}.groups{margin:4px 0}.groups small:empty{display:none}.start{display:flex;align-items:center;gap:18px}.start .hint{margin:4px 0}.start button{margin-left:auto;white-space:nowrap}.start>.icon{width:52px;height:52px;border-radius:16px}.start>.icon svg{width:27px;height:27px}.start button,.extra button.primary{min-height:46px}.extra button.primary{width:100%}.extra{border-top:1px solid #81998966}.extra .icon{color:#295c34}.night .extra .icon{color:#c7ef93}.overview summary{font-weight:600;font-size:14px}.overview details{margin-top:8px}.quick{margin-top:12px}.day{margin-top:0}.day strong{font-size:14px}.item .icon{color:#24785e;background:#e6f4ee}.night .item .icon{background:#254b40;color:#bef4d6}.notice:not(:empty){position:fixed;bottom:94px;left:50%;transform:translateX(-50%);border-radius:12px;padding:12px 18px;background:#163b31;color:white;z-index:8;width:max-content;max-width:92%;box-shadow:0 4px 24px #0003;pointer-events:none}.notice:empty{min-height:0}button:active{transform:scale(.98)}.theme{padding:8px;border-radius:50%;line-height:1}.night .theme{color:#d5faac}.brand{white-space:nowrap}h2{font-size:20px}.grid>*{min-width:0}.card{overflow-x:auto}
 @media(max-width:940px){nav button{flex-direction:column;gap:4px;font-size:12px;padding:7px}.quick button{font-size:13px;padding:8px 4px}}
 @media(max-width:760px){header>div{display:flex;justify-content:space-between;padding:9px 16px}.brand img{width:33px;height:33px}.hero{margin:0 0 12px}.hero,.night .hero{padding:15px 17px}.hero p{font-size:13px;max-width:85%}.hero h1{line-height:1.27;margin:4px 0}.hero:after{width:65%}.start{display:grid;grid-template-columns:auto 1fr;gap:12px}.start button{grid-column:1/-1;width:100%}.start>.icon{width:42px;height:42px}.hint{font-size:14px}h2{font-size:18px}.card{margin-bottom:12px;padding:16px}header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 3px calc(6px + env(safe-area-inset-bottom))}nav button{font-size:clamp(9px,2.7vw,12px);padding:6px 0}.quick button{font-size:13px}.metrics{gap:6px}.metrics div{font-size:12px}.day{padding:7px}.row{flex-wrap:wrap}.item{gap:7px}.overview .day input{max-width:59%}.actions{max-width:100%}.tools{gap:6px}.tools button{padding:9px}.groups b{display:inline;float:right}.night .hero small,.hero small{font-size:10px}dialog{padding:18px}}
-</style><header><div><span class="brand"><img src="./favicon.svg" width="38" height="38" alt="">Σειρά</span><nav id="nav"></nav><button class="theme" aria-label="Αλλαγή φωτεινού ή σκούρου θέματος" onclick="theme(!document.documentElement.classList.contains('night'))">☀</button></div></header><main><div id="mode" class="line"></div><div role="alert" id="storageWarning" hidden style="background:#fff0c7;padding:12px;border-radius:10px"></div><section class="hero"><small>ΚΑΘΑΡΙΟΤΗΤΕΣ ΔΙΜΟΙΡΙΑΣ</small><h1 id="title"></h1><p id="sub"></p></section><div id="view">Κατέβασε το αρχείο και άνοιξέ το με Chrome ή Edge για να εμφανιστεί το πρόγραμμα.</div><div class="notice" role="status" id="msg"></div><div class="tools"><button onclick="backup()">Λήψη backup</button><button onclick="get('restoreFile').click()">Επαναφορά</button><input hidden type="file" id="restoreFile" accept=".json" onchange="restore(this.files[0]);this.value=''"></div><footer><span id="offlineStatus"></span> Τα στοιχεία αποθηκεύονται στον συγκεκριμένο περιηγητή.</footer></main><dialog id="modal"><form id="form"><div class="line"><h2 id="mt"></h2><button type="button" aria-label="Κλείσιμο" onclick="modal.close()">×</button></div><div id="fields"></div><button class="dark wide">Αποθήκευση</button></form></dialog><script>
+</style><header><div><span class="brand"><img src="./favicon.svg" width="38" height="38" alt="">Σειρά</span><nav id="nav"></nav><button class="theme" aria-label="Αλλαγή φωτεινού ή σκούρου θέματος" onclick="theme(!document.documentElement.classList.contains('night'))">☀</button></div></header><main><div id="mode" class="line"></div><div role="alert" id="storageWarning" hidden style="background:#fff0c7;padding:12px;border-radius:10px"></div><section class="hero"><small>ΚΑΘΑΡΙΟΤΗΤΕΣ ΔΙΜΟΙΡΙΑΣ</small><h1 id="title"></h1><p id="sub"></p></section><div id="view">Κατέβασε το αρχείο και άνοιξέ το με Chrome ή Edge για να εμφανιστεί το πρόγραμμα.</div><div class="notice" role="status" id="msg"></div><div class="tools"><button onclick="transfer()">Μεταφορά σε άλλο κινητό</button><button onclick="backup()">Λήψη backup</button><button onclick="get('restoreFile').click()">Επαναφορά</button><input hidden type="file" id="restoreFile" accept=".json" onchange="restore(this.files[0]);this.value=''"></div><footer><span id="offlineStatus"></span> Τα στοιχεία αποθηκεύονται στον συγκεκριμένο περιηγητή.</footer></main><dialog id="modal"><form id="form"><div class="line"><h2 id="mt"></h2><button type="button" aria-label="Κλείσιμο" onclick="modal.close()">×</button></div><div id="fields"></div><button class="dark wide">Αποθήκευση</button></form></dialog><script>
 'use strict';
 const get=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>typeof crypto!=='undefined' && typeof crypto.randomUUID==='function' ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),today=()=>new Date().toLocaleDateString('sv-SE'),tabs=['Πρόγραμμα','Διμοιρία','Εργασίες','Ιστορικό'],titles=['Πρόγραμμα ημέρας','Η διμοιρία μου','Εργασίες καθαριότητας','Ιστορικό εργασιών'],subs=['Έλεγξε ποιοι είναι διαθέσιμοι και μοίρασε τις εργασίες.','Ονόματα, διαθεσιμότητα και σύνολο εργασιών.','Όρισε τις δουλειές και τα άτομα που χρειάζεται η καθεμία.','Όλες οι αναθέσεις και οι έξτρα δουλειές ανά ημέρα.'];
 let tab=0,date=today(),submit;
@@ -65,7 +65,7 @@ function changeDate(d){if(d){draft=[];date=d;render()}}
 function picker(){return '<div class="day"><strong>Ημερομηνία</strong><input aria-label="Ημερομηνία" type="date" value="'+date+'" onchange="changeDate(this.value)"></div>'}
 function row(a,b){return '<div class="row">'+a+b+'</div>'}
 function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/γήπ/i.test(n)?9:/εξω/i.test(n)?10:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
-function modalForm(t,f,fn){get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
+function modalForm(t,f,fn){get("form").querySelector(":scope > button").hidden=false;get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
 get('form').onsubmit=e=>{e.preventDefault();if(submit(new FormData(e.target))!==false)get('modal').close()};
 tabs.push('Στατιστικά');
 titles.push('Στατιστικά διμοιρίας');
@@ -144,20 +144,54 @@ function openPlan(){
   if(!currentPlan().length)generate();
   get('plan')?.scrollIntoView?.({behavior:'smooth'});
 }
-function bulk(){
-  if(!db.people.length){go(1);addPeople();return}
-  modalForm('Μαζικές εξαιρέσεις','<div class="quick"><label>Από<input required type="date" name="start" value="'+date+'"></label><label>Έως και<input required type="date" name="end" value="'+date+'"></label></div>'+
-    '<label>Κατάσταση<select name="status">'+reasons.map(r=>'<option '+(r==='ΕΥ'?'selected':'')+'>'+r+'</option>').join('')+'</select></label>'+
-    '<small>Η επιλογή αντικαθιστά την κατάσταση στις συγκεκριμένες ημέρες. «Διαθέσιμος» για άρση εξαίρεσης.</small>'+
-    db.groups.map(g=>'<h3>'+esc(g.n)+'</h3>'+db.people.filter(p=>p.group===g.id).map(p=>'<label><input class="check" type="checkbox" name="ids" value="'+p.id+'"> '+esc(p.n)+'</label>').join('')).join(''),f=>{
-      const ids=f.getAll('ids'),a=Date.parse(f.get('start')),b=Date.parse(f.get('end'));
-      if(!ids.length||!Number.isFinite(a+b)||b<a||b-a>366*86400000){alert('Διάλεξε άτομα και έγκυρο διάστημα έως ένα έτος.');return false}
-      for(let t=a;t<=b;t+=86400000){
-        const d=new Date(t).toISOString().slice(0,10);
-        for(const id of ids)setStatus(id,f.get('status'),d,true);
-      }
-      date=f.get('start');save('Ενημερώθηκαν '+ids.length+' άτομα.');
-    });
+const dayMs=86400000;
+function shiftDay(d,n){return new Date(Date.parse(d)+n*dayMs).toISOString().slice(0,10)}
+function lengthDays(start,end){return (Date.parse(end)-Date.parse(start))/dayMs+1}
+function spanFor(id){
+ const status=statusFor(id);let start=date,end=date;
+ if(status!==reasons[0]){
+  while(start>'0001-01-01'&&statusFor(id,shiftDay(start,-1))===status)start=shiftDay(start,-1);
+  while(end<'9999-12-31'&&statusFor(id,shiftDay(end,1))===status)end=shiftDay(end,1);
+ }
+ return {start,end,status}
+}
+function syncDays(which){
+ const a=get('fromDay'),b=get('toDay'),n=get('numDays');
+ if(which==='end')n.value=lengthDays(a.value,b.value)||'';
+ else if(a.value&&n.valueAsNumber>=1&&n.validity.valid)b.value=shiftDay(a.value,n.valueAsNumber-1);
+ b.min=a.value;
+}
+function writePeriod(ids,status,start,end,old){
+ const n=lengthDays(start,end);
+ if(!ids.length||!reasons.includes(status)||!(n>=1&&n<=366)||end>'9999-12-31'){alert('Διάλεξε άτομα και διάστημα 1 έως 366 ημερών.');return false}
+ const days=Array.from({length:n},(_,i)=>shiftDay(start,i));
+ if(days.some(d=>ids.some(id=>statusFor(id,d)!==reasons[0]&&statusFor(id,d)!==status&&!(old&&d>=old.start&&d<=old.end)))&&!confirm('Υπάρχουν ήδη εξαιρέσεις στο διάστημα. Να αντικατασταθούν;'))return false;
+ if(old&&old.status!==reasons[0]&&status!==reasons[0]){
+  for(let i=0;i<lengthDays(old.start,old.end);i++)setStatus(ids[0],reasons[0],shiftDay(old.start,i),true);
+ }
+ for(const d of days)for(const id of ids)setStatus(id,status,d,true);
+ const clash=status!==reasons[0]&&db.logs.find(l=>l.state==='pending'&&ids.includes(l.p)&&days.includes(l.d));
+ date=start;save(status+' · '+n+(n===1?' ημέρα':' ημέρες'));
+ if(clash)alert('Υπάρχει εκκρεμής ανάθεση στις '+format(clash.d)+'. Έλεγξε το πρόγραμμα για αντικατάσταση.');
+ return true
+}
+function bulk(id){
+ if(!db.people.length){go(1);addPeople();return}
+ const old=id?spanFor(id):null;
+ const {start,end,status}=old||{start:date,end:date,status:reasons[0]};
+ const selected=status===reasons[0]?'ΕΥ':status;
+ modalForm(id?person(id):'Μαζικές εξαιρέσεις',
+ '<label>Κατάσταση<select name="status">'+reasons.map(r=>'<option '+(r===selected?'selected':'')+'>'+r+'</option>').join('')+'</select></label>'+
+ '<label>Από<input required id="fromDay" type="date" name="start" min="0001-01-01" max="9999-12-31" value="'+start+'" onchange="syncDays(0)"></label>'+
+ '<div style="display:grid;grid-template-columns:1fr 2fr;gap:12px"><label>Ημέρες<input required type="number" inputmode="numeric" id="numDays" min="1" max="366" value="'+lengthDays(start,end)+'" oninput="syncDays(1)"></label><label>Έως και<input required id="toDay" type="date" name="end" min="'+start+'" max="9999-12-31" value="'+end+'" onchange="syncDays(&quot;end&quot;)"></label></div>'+
+ '<small>Η πρώτη και η τελευταία μέρα μετράνε. Με «Διαθέσιμος» αφαιρείς την εξαίρεση μόνο για τις επιλεγμένες ημέρες.</small>'+
+ (status!==reasons[0]?'<p class="empty">Η αλλαγή διάρκειας αντικαθιστά το συνεχόμενο διάστημα '+format(start)+' – '+format(end)+'.</p>':'')+
+ (id?'':db.groups.map(g=>'<h3>'+esc(g.n)+'</h3>'+db.people.filter(p=>p.group===g.id).map(p=>'<label><input class="check" type="checkbox" name="ids" value="'+p.id+'"> '+esc(p.n)+'</label>').join('')).join('')),
+ f=>writePeriod(id?[id]:f.getAll('ids'),f.get('status'),f.get('start'),f.get('end'),old))
+}
+function availabilityButton(id){
+ const {status,end}=spanFor(id);
+ return '<button class="mutedBtn" data-id="'+id+'" onclick="bulk(this.dataset.id)" aria-label="'+esc(person(id))+' · '+esc(status)+' · αλλαγή διαστήματος">'+esc(status)+(status===reasons[0]?' ▾':'<br><small>έως '+end.split('-').reverse().join('/')+'</small>')+'</button>'
 }
 function memberInfo(p){
   const group=db.groups.find(g=>g.id===p.group);
@@ -262,7 +296,7 @@ function roster(){
   try{previous=!!localStorage.getItem(key+'-previous')}catch{}
 
   return '<section class="card"><div class="line"><h2>Διμοιρία · '+db.people.length+'</h2><div class="tools"><button onclick="groupForm()">＋ Ομάδα</button><button onclick="bulk()">Εξαιρέσεις</button><button class="primary" onclick="addPeople()">＋ Ονόματα</button></div></div>'+picker()+exclusions()+
-  '<p class="hint">Πάτησε όνομα για αλλαγή ή μετακίνηση. Οι εξαιρέσεις ισχύουν για την επιλεγμένη ημέρα.</p><input type="search" style="width:100%" placeholder="Αναζήτηση ονόματος" value="'+esc(searchName)+'" oninput="searchName=this.value;get(\'teams\').innerHTML=groupList()"><div id="teams">'+groupList()+'</div>'+archiveList()+'<div class="tools team">'+
+  '<p class="hint">Πάτησε όνομα για αλλαγή ή μετακίνηση. Πάτησε την κατάσταση για να ορίσεις αιτία και διάρκεια εξαίρεσης.</p><input type="search" style="width:100%" placeholder="Αναζήτηση ονόματος" value="'+esc(searchName)+'" oninput="searchName=this.value;get(\'teams\').innerHTML=groupList()"><div id="teams">'+groupList()+'</div>'+archiveList()+'<div class="tools team">'+
     (db.people.length||db.logs.length||db.archived?.length?'<button onclick="newRoster()">Νέα κενή λίστα</button>':'')+
     (previous?'<button onclick="previousRoster()">Προηγούμενη λίστα</button>':'')+'</div></section>';
 }
@@ -322,6 +356,18 @@ function stats(){
   const columns={name:'Όνομα',total:'Σύνολο',toilets:'Τουαλέτες',extra:'Έκτακτα'};
   return '<section class="card"><label>Ταξινόμηση<select onchange="order=this.value;render()">'+Object.entries(columns).map(([k,n])=>'<option value="'+k+'" '+(order===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div style="overflow:auto"><table><thead><tr>'+Object.values(columns).map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+data.map(x=>'<tr>'+Object.keys(columns).map(k=>'<td>'+esc(x[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
 }
+function transfer(){
+ modalForm('Μεταφορά σε άλλο κινητό','<p>1. Στείλε στον παραλήπτη το <a style="color:inherit" href="./">link της Σειράς</a> και το αντίγραφο με ιδιωτικό τρόπο.</p><p>2. Στο νέο κινητό ανοίγει τη Σειρά και επιλέγει <b>Επαναφορά</b> στο κάτω μέρος.</p><p class="empty">Το αρχείο περιέχει ονόματα, εξαιρέσεις και ιστορικό. Αντικαθιστά τα δεδομένα του παραλήπτη. Οι επόμενες αλλαγές δεν συγχρονίζονται.</p><button type="button" class="dark wide" onclick="shareCopy()">Κοινοποίηση αντιγράφου</button><button type="button" class="wide" onclick="backup()">Αποθήκευση αρχείου</button>',()=>false);
+ get('form').querySelector(':scope > button').hidden=true
+}
+function copyFile(){return new File([JSON.stringify({kind:'seira2',demo:false,db})],'Seira-'+today()+'.json',{type:'application/json'})}
+async function shareCopy(){
+ try{
+  const files=[copyFile()];
+  if(navigator.canShare?.({files})){await navigator.share({files,title:'Σειρά',text:location.origin+location.pathname});return}
+ }catch(e){if(e.name==='AbortError')return}
+ backup();alert('Αποστολή αρχείου μέσω του περιηγητή δεν υποστηρίζεται. Στείλε το αρχείο από τις Λήψεις μαζί με το link.')
+}
 function backup(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'seira2',demo:false,db})],{type:'application/json'}));
@@ -341,7 +387,7 @@ async function restore(file){
       data.logs.some(l=>!validId(l.p)||!/^\d{4}-\d{2}-\d{2}$/.test(l.d))||
       data.tasks.some(t=>!Number.isInteger(t.k)||t.k<1||t.k>100)||
       !data.away||!Object.values(data.away).every(Array.isArray))throw Error();
-    if(!confirm('Αντικατάσταση της τρέχουσας λίστας και του ιστορικού με το αντίγραφο;'))return;
+    if(!confirm(data.people.length+' άτομα · '+data.logs.length+' αναθέσεις. Αντικατάσταση της τρέχουσας λίστας και του ιστορικού με το αντίγραφο;'))return;
     localStorage.setItem(key,JSON.stringify(data));location.reload();
   }catch(e){alert(e.message?.startsWith('Επίλεξε')?e.message:'Αποτυχία επαναφοράς. Έλεγξε το αρχείο και την τοπική αποθήκευση.')}
 }
@@ -407,9 +453,9 @@ function extraFields(){
 }
 
 const reasons=['Διαθέσιμος','ΕΥ','ΣΤΕΠ','Άδεια','Άλλη απασχόληση','Άλλο'];
-function statusFor(id){
-  if(!(db.away[date]||[]).includes(id))return reasons[0];
-  return db.reasons?.[date]?.[id] || 'Άλλο';
+function statusFor(id,d=date){
+  if(!(db.away[d]||[]).includes(id))return reasons[0];
+  return db.reasons?.[d]?.[id] || 'Άλλο';
 }
 function setStatus(id,value,d=date,silent=false){
   const excluded=new Set(db.away[d]||[]);
@@ -429,7 +475,7 @@ function exclusions(){
   const absent=db.people.filter(p=>statusFor(p.id)!==reasons[0]);
   if(!absent.length)return '';
   const conflicts=absent.filter(p=>activeJobs(date).some(l=>l.p===p.id&&l.state==='pending'));
-  const rows=absent.map(p=>row(esc(p.n),'<span class="pill">'+esc(statusFor(p.id))+'</span>')).join('');
+  const rows=absent.map(p=>row(esc(p.n),availabilityButton(p.id))).join('');
   const warning=conflicts.length?'<p role="alert" style="color:#873609">Στην αποθηκευμένη κατανομή βρίσκονται ακόμη οι εξής: '+conflicts.map(p=>esc(p.n)).join(', ')+'. Πάτησε «Αλλαγή» δίπλα στο όνομα στο πρόγραμμα.</p>':'';
   return '<div style="margin:16px 0"><h3>Εξαιρέσεις ημέρας ('+absent.length+')</h3>'+warning+rows+'</div>';
 }
@@ -439,7 +485,7 @@ function memberRow(p){
   const count=logs.filter(l=>isToilet(l.n)).length;
   const labels=reasons.map(reason=>'<option '+(reason===status?'selected':'')+'>'+reason+'</option>').join('');
   const name='<div><button class="editName" onclick="editMember(\''+p.id+'\')">'+esc(p.n)+'</button><br><small>Σύνολο '+logs.length+' · Έκτακτες '+logs.filter(l=>l.extra).length+' · Τουαλέτες '+count+'</small></div>';
-  const select='<select aria-label="Διαθεσιμότητα για '+esc(p.n)+'" data-member="'+p.id+'" onchange="setStatus(this.dataset.member,this.value)" style="flex:none;max-width:48%;background:'+(status===reasons[0]?'#eff7ef':'#fff0ce')+'">'+labels+'</select>';
+  const select=availabilityButton(p.id);
   return row(name,select);
 }
 function isToilet(name){
