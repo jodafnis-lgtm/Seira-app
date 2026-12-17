@@ -88,7 +88,9 @@ async function sync(){
   catch(e){
    if(e.message!=='409')throw e;
    out=await request(state.secret);
-   if(out.body!==body){
+   const remote=JSON.parse(out.body);
+   reviseOutdoor(remote);
+   if(JSON.stringify(remote)!==body){
     if(get('modal').open||draft.length||JSON.stringify(db)!==body)return;
     if(!confirm('Άλλαξε και η άλλη συσκευή. ΟΚ για φόρτωση της κοινής έκδοσης και διατήρηση της δικής σου στην Προηγούμενη λίστα. Ακύρωση για παύση συγχρονισμού.')){
      conflict=true;bar('Παύση · Διαφορετικές αλλαγές');get('invite').textContent='Επανέλεγχος';get('invite').onclick=()=>{conflict=false;sync()};return

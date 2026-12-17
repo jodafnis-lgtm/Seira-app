@@ -47,19 +47,45 @@ function persist(){
   catch {warnStorage('Αδυναμία αποθήκευσης στη συσκευή.')}
 }
 const db=readData();
-const basicTasks=[['Τουαλέτες',5],['Προθάλαμοι',6],['Γήπεδο',4],['Εξωτερικοί χώροι',4]];
+const basicTasks=[['Τουαλέτες',5],['Προθάλαμοι',6],['Εξωτερικοί χώροι',6]];
 if(!db.version){
   const oldDefaults=db.tasks.length===3 && ['Θάλαμος','Τουαλέτες','Διάδρομος'].every(n=>db.tasks.some(t=>t.n===n&&t.k===1));
   if(oldDefaults) db.tasks=basicTasks.map(([n,k])=>({id:db.tasks.find(t=>t.n===n)?.id||uid(),n,k}));
   else for(const [n,k] of basicTasks){const t=db.tasks.find(t=>t.n===n);if(t)t.k=k;else db.tasks.push({id:uid(),n,k})}
   db.version=2;persist();
 }
+function reviseOutdoor(data){
+ if(data.outdoorSix)return;
+ const norm=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const field=n=>/^ΓΗΠΕΔ[ΟΑ]$/.test(norm(n));
+ const outside=n=>norm(n).startsWith('ΕΞΩΤΕΡΙΚ');
+ const retired=new Set(data.tasks.filter(t=>field(t.n)).map(t=>t.id));
+ data.tasks=data.tasks.filter(t=>!retired.has(t.id));
+ let target=data.tasks.find(t=>outside(t.n));
+ if(!target){target={id:'outdoor-six',n:'Εξωτερικοί χώροι',k:6};data.tasks.push(target)}
+ target.k=6;
+ const day='2026-12-18';
+ const removed=l=>!l.extra&&(retired.has(l.task)||field(l.n));
+ const keep=data.logs.filter(l=>l.d===day&&!l.extra&&!removed(l));
+ const busy=new Set(keep.map(l=>l.p));
+ const existing=keep.filter(l=>l.task===target.id||outside(l.n));
+ let need=Math.min(2,Math.max(0,6-existing.length));
+ data.logs=data.logs.filter(l=>{
+  if(l.d===day&&removed(l)){
+   if(!need||busy.has(l.p)||l.state==='missed'||data.away?.[day]?.includes(l.p)||!data.people.some(p=>p.id===l.p))return false;
+   need--;busy.add(l.p);l.task=target.id;l.n=target.n;
+  }else if(field(l.n))l.n='Παλαιότερη εργασία';
+  return true
+ });
+ data.outdoorSix=true;
+}
 function updateOutdoorSlots(){
-  if(db.outdoorSlotsV4)return;
-  const task=db.tasks.find(t=>t.n==='Εξωτερικοί χώροι');
-  if(task?.k===3)task.k=4;
-  db.outdoorSlotsV4=true;
-  persist();
+ if(db.outdoorSix||temporary)return;
+ if(db.logs.length){
+  try{localStorage.setItem(key+'-before-six',JSON.stringify(db))}
+  catch{warnStorage('Δεν υπάρχει χώρος για αντίγραφο της κατανομής.');return}
+ }
+ reviseOutdoor(db);persist()
 }
 updateOutdoorSlots();
 const person=id=>db.people.find(p=>p.id===id)?.n||db.logs.find(l=>l.p===id&&l.former)?.former||'—',available=()=>db.people.filter(p=>!(db.away[date]||[]).includes(p.id)),daylogs=()=>db.logs.filter(l=>l.d===date),planned=()=>daylogs().filter(l=>!l.extra),format=d=>new Date(d+'T12:00').toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'}),options=arr=>arr.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join('');
@@ -72,7 +98,7 @@ function go(i){tab=i;render();window.scrollTo(0,0)}
 function changeDate(d){if(d){draft=[];date=d;render()}}
 function picker(){return '<div class="day"><strong>Ημερομηνία</strong><input aria-label="Ημερομηνία" type="date" value="'+date+'" onchange="changeDate(this.value)"></div>'}
 function row(a,b){return '<div class="row">'+a+b+'</div>'}
-function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/γήπ/i.test(n)?9:/εξω/i.test(n)?10:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
+function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/εξω/i.test(n)?10:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
 function modalForm(t,f,fn){get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
 get('form').onsubmit=e=>{e.preventDefault();if(submit(new FormData(e.target))!==false)get('modal').close()};
 tabs.push('Στατιστικά');
@@ -283,7 +309,7 @@ function newRoster(){if(localStorage.getItem('seira-share-1'))return alert('Η �
   if(!confirm('Νέα κενή λίστα; Θα αδειάσουν ονόματα, ομαδάρχες, αρχείο μελών, εξαιρέσεις και ιστορικό. Θα αποθηκευτεί αντίγραφο της προηγούμενης λίστας στη συσκευή.'))return;
   try{
     localStorage.setItem(key+'-previous',JSON.stringify(db));
-    const next={version:2,outdoorSlotsV4:true,people:[],logs:[],away:{},tasks:db.tasks,groups:db.groups.map(g=>({...g,lead:''}))};
+    const next={version:2,outdoorSix:true,people:[],logs:[],away:{},tasks:db.tasks,groups:db.groups.map(g=>({...g,lead:''}))};
     localStorage.setItem(key,JSON.stringify(next));
     location.reload();
   }catch{alert('Δεν υπήρχε χώρος για ασφαλή αλλαγή λίστας.')}
