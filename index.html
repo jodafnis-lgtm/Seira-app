@@ -79,13 +79,37 @@ function reviseOutdoor(data){
  });
  data.outdoorSix=true;
 }
+function moveDecemberPlan(data){
+ if(data.movedDec18)return false;
+ const from='2026-12-17',to='2026-12-18';
+ const rows=data.logs.filter(l=>!l.extra&&l.d===from);
+ const old=rows.filter(l=>l.n==='Παλαιότερη εργασία'||l.n==='Γήπεδο');
+ const out=rows.filter(l=>l.n==='Εξωτερικοί χώροι');
+ const count=name=>rows.filter(l=>l.n===name).length;
+ if(rows.length!==19||new Set(rows.map(l=>l.p)).size!==19||old.length!==4||out.length!==4||
+    count('Τουαλέτες')!==5||count('Προθάλαμοι')!==6)return false;
+ if(data.logs.some(l=>!l.extra&&l.d===to))return false;
+ const keep=rows.filter(l=>!old.includes(l));
+ for(const l of old.slice(0,2)){
+  l.task=out[0].task;l.n=out[0].n;keep.push(l)
+ }
+ for(const l of keep){l.d=to;l.state='pending'}
+ data.logs=data.logs.filter(l=>!rows.includes(l)).concat(keep);
+ data.movedDec18=true;
+ return true
+}
 function updateOutdoorSlots(){
- if(db.outdoorSix||temporary)return;
+ if(temporary||db.movedDec18)return;
+ const next=JSON.parse(JSON.stringify(db));
+ reviseOutdoor(next);
+ const moved=moveDecemberPlan(next);
+ if(!moved&&db.outdoorSix)return;
  if(db.logs.length){
-  try{localStorage.setItem(key+'-before-six',JSON.stringify(db))}
+  try{localStorage.setItem(key+(moved?'-before-dec18':'-before-six'),JSON.stringify(db))}
   catch{warnStorage('Δεν υπάρχει χώρος για αντίγραφο της κατανομής.');return}
  }
- reviseOutdoor(db);persist()
+ Object.assign(db,next);persist();
+ if(moved&&date==='2026-12-17')date='2026-12-18';
 }
 updateOutdoorSlots();
 const person=id=>db.people.find(p=>p.id===id)?.n||db.logs.find(l=>l.p===id&&l.former)?.former||'—',available=()=>db.people.filter(p=>!(db.away[date]||[]).includes(p.id)),daylogs=()=>db.logs.filter(l=>l.d===date),planned=()=>daylogs().filter(l=>!l.extra),format=d=>new Date(d+'T12:00').toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'}),options=arr=>arr.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join('');
