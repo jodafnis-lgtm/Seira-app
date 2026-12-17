@@ -47,7 +47,7 @@ function persist(){
   catch {warnStorage('Αδυναμία αποθήκευσης στη συσκευή.')}
 }
 const db=readData();
-const basicTasks=[['Τουαλέτες',5],['Προθάλαμοι',6],['Εξωτερικοί χώροι',6]];
+const basicTasks=[['Τουαλέτες',5],['Προθάλαμοι',6],['Εξωτερικοί χώροι',6],['Κάδοι',2]];
 if(!db.version){
   const oldDefaults=db.tasks.length===3 && ['Θάλαμος','Τουαλέτες','Διάδρομος'].every(n=>db.tasks.some(t=>t.n===n&&t.k===1));
   if(oldDefaults) db.tasks=basicTasks.map(([n,k])=>({id:db.tasks.find(t=>t.n===n)?.id||uid(),n,k}));
@@ -98,31 +98,56 @@ function moveDecemberPlan(data){
  data.movedDec18=true;
  return true
 }
+function upgradeDuties(data){
+ const original=data.logs.filter(l=>l.d==='2026-12-17'&&!l.extra).map(l=>({...l}));
+ reviseOutdoor(data);
+ const moved=moveDecemberPlan(data);
+ let bins=data.tasks.find(t=>t.n.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()==='ΚΑΔΟΙ');
+ if(!data.binsAdded){
+  if(!bins){bins={id:'bins-two',n:'Κάδοι',k:2};data.tasks.push(bins)}
+  bins.k=2;data.binsAdded=true;
+ }
+ if(!bins||!data.movedDec18||data.binsDec18)return moved;
+ const day='2026-12-18';
+ const plan=data.logs.filter(l=>!l.extra&&l.d===day);
+ if(plan.length!==17||plan.some(l=>l.task===bins.id))return moved;
+ let prior=original;
+ if(!moved){
+  try{prior=JSON.parse(localStorage.getItem(key+'-before-dec18'))?.logs||[]}catch{return moved}
+ }
+ const previous=prior.filter(l=>!l.extra&&(moved?true:l.d==='2026-12-17'));
+ const candidates=previous.filter(l=>l.n==='Παλαιότερη εργασία'||l.n==='Γήπεδο');
+ const rest=candidates.filter(l=>!data.logs.some(x=>x.id===l.id)&&!plan.some(x=>x.p===l.p)&&data.people.some(p=>p.id===l.p));
+ if(rest.length!==2||rest[0].p===rest[1].p||!plan.every(x=>previous.some(l=>l.id===x.id)))return moved;
+ for(const l of rest)data.logs.push({...l,d:day,n:bins.n,task:bins.id,state:'pending'});
+ data.binsDec18=true;
+ return true
+}
 function updateOutdoorSlots(){
- if(temporary||db.movedDec18)return;
+ if(temporary)return;
  const next=JSON.parse(JSON.stringify(db));
- reviseOutdoor(next);
- const moved=moveDecemberPlan(next);
- if(!moved&&db.outdoorSix)return;
+ const updated=upgradeDuties(next);
+ if(!updated&&db.outdoorSix&&db.binsAdded)return;
  if(db.logs.length){
-  try{localStorage.setItem(key+(moved?'-before-dec18':'-before-six'),JSON.stringify(db))}
+  const suffix=!db.movedDec18&&next.movedDec18?'-before-dec18':!db.outdoorSix?'-before-six':'-before-bins';
+  try{localStorage.setItem(key+suffix,JSON.stringify(db))}
   catch{warnStorage('Δεν υπάρχει χώρος για αντίγραφο της κατανομής.');return}
  }
  Object.assign(db,next);persist();
- if(moved&&date==='2026-12-17')date='2026-12-18';
+ if(updated&&date==='2026-12-17')date='2026-12-18';
 }
 updateOutdoorSlots();
 const person=id=>db.people.find(p=>p.id===id)?.n||db.logs.find(l=>l.p===id&&l.former)?.former||'—',available=()=>db.people.filter(p=>!(db.away[date]||[]).includes(p.id)),daylogs=()=>db.logs.filter(l=>l.d===date),planned=()=>daylogs().filter(l=>!l.extra),format=d=>new Date(d+'T12:00').toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'}),options=arr=>arr.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join('');
 function save(message){draft=[];persist();window.dispatchEvent(new Event('saved'));render();if(temporary)message="Προσωρινή αλλαγή στη σελίδα.";get('msg').textContent=message||''}
 function glyph(i){
- const path=['M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5','M9 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 3q4 1 4 6','M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9','M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2','M4 20v-7m8 7V4m8 16V9','M3 12h18M12 3v18','M4 12h16M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0','M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13M9 15q0 2 2 3','M3 21h18M6 21V4h12v17M10 21V8h8M13 14h1','M2 5h20v14H2zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M4 21l12-12M6 19C0 5 15 7 21 3q1 18-15 16'];
+ const path=['M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5','M9 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M2 21v-2q0-4 7-4t7 4v2M16 4q6 4 0 8m2 3q4 1 4 6','M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9','M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2','M4 20v-7m8 7V4m8 16V9','M3 12h18M12 3v18','M4 12h16M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0','M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13M9 15q0 2 2 3','M3 21h18M6 21V4h12v17M10 21V8h8M13 14h1','M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7','M4 21l12-12M6 19C0 5 15 7 21 3q1 18-15 16'];
  return '<svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+path[i]+'"/></svg>'
 }
 function go(i){tab=i;render();window.scrollTo(0,0)}
 function changeDate(d){if(d){draft=[];date=d;render()}}
 function picker(){return '<div class="day"><strong>Ημερομηνία</strong><input aria-label="Ημερομηνία" type="date" value="'+date+'" onchange="changeDate(this.value)"></div>'}
 function row(a,b){return '<div class="row">'+a+b+'</div>'}
-function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/εξω/i.test(n)?10:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
+function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/εξω/i.test(n)?10:/κάδ/i.test(n)?9:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
 function modalForm(t,f,fn){get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
 get('form').onsubmit=e=>{e.preventDefault();if(submit(new FormData(e.target))!==false)get('modal').close()};
 tabs.push('Στατιστικά');
@@ -333,7 +358,7 @@ function newRoster(){if(localStorage.getItem('seira-share-1'))return alert('Η �
   if(!confirm('Νέα κενή λίστα; Θα αδειάσουν ονόματα, ομαδάρχες, αρχείο μελών, εξαιρέσεις και ιστορικό. Θα αποθηκευτεί αντίγραφο της προηγούμενης λίστας στη συσκευή.'))return;
   try{
     localStorage.setItem(key+'-previous',JSON.stringify(db));
-    const next={version:2,outdoorSix:true,people:[],logs:[],away:{},tasks:db.tasks,groups:db.groups.map(g=>({...g,lead:''}))};
+    const next={version:2,outdoorSix:true,binsAdded:true,people:[],logs:[],away:{},tasks:db.tasks,groups:db.groups.map(g=>({...g,lead:''}))};
     localStorage.setItem(key,JSON.stringify(next));
     location.reload();
   }catch{alert('Δεν υπήρχε χώρος για ασφαλή αλλαγή λίστας.')}
@@ -388,10 +413,24 @@ function planView(){
     return '<section class="team"><h3>'+esc(list[0].n)+' · '+list.length+'</h3>'+list.map(jobRow).join('')+'</section>';
   }).join('');
 }
+function missingBins(){
+ const task=db.tasks.find(t=>t.n==='Κάδοι'&&t.k===2);
+ return date==='2026-12-18'&&planned().length===17&&task&&!planned().some(l=>l.task===task.id)?task:null
+}
+function fillBins(){
+ const task=missingBins();if(!task)return;
+ const list=options(db.people.filter(p=>!planned().some(l=>l.p===p.id)));
+ modalForm('Κάδοι · 18/12',[1,2].map(i=>'<label>'+i+'ο άτομο<select required name="bin"><option value="">Επίλεξε άτομο</option>'+list+'</select></label>').join(''),f=>{
+  const ids=f.getAll('bin');
+  if(ids[0]===ids[1]){alert('Επίλεξε δύο διαφορετικά άτομα.');return false}
+  db.logs.push(...ids.map(p=>({id:uid(),p,n:task.n,d:date,extra:false,task:task.id,state:'pending'})));
+  db.binsDec18=true;save('Οι κάδοι προστέθηκαν.')
+ })
+}
 function planActions(){
   if(!db.people.length)return '<button class="wide" onclick="go(2)">Ρύθμιση εργασιών</button>';
   if(currentPlan()===draft)return '<button class="dark wide" onclick="finalize()">Οριστικοποίηση αναθέσεων</button><button class="wide" onclick="draft=[];render()">Απόρριψη προεπισκόπησης</button>';
-  if(planned().length)return '<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
+  if(planned().length)return (missingBins()?'<button class="dark wide" onclick="fillBins()">Κάδοι · Επιλογή 2 ατόμων</button>':'')+'<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
   return '<button class="dark wide" onclick="generate()">'+(db.people.length?'Αυτόματη κατανομή · Προεπισκόπηση':'Προσθήκη ονομάτων')+'</button>';
 }
 async function copyPlan(){
