@@ -407,7 +407,10 @@ function roster(){
 function currentPlan(){return draft.length&&draft[0].d===date?draft:planned()}
 function finalize(){
   if(!draft.length||draft[0].d!==date||planned().length)return;
-  if(draft.length<db.tasks.reduce((sum,t)=>sum+t.k,0)&&!confirm('Υπάρχουν κενές θέσεις. Να αποθηκευτεί η μερική κατανομή;'))return;
+  const allowed=new Set(available().map(p=>p.id));
+  if(new Set(draft.map(l=>l.p)).size!==draft.length||draft.some(l=>!allowed.has(l.p))){
+   alert('Η διαθεσιμότητα άλλαξε. Δημιούργησε νέα προεπισκόπηση.');return
+  }
   db.logs.push(...draft.map(l=>({...l,state:'pending'})));save('Η κατανομή οριστικοποιήθηκε.');
 }
 function replaceOne(id){
@@ -428,7 +431,7 @@ function replaceOne(id){
 }
 function planView(){
   const plan=currentPlan();
-  if(!plan.length)return db.tasks.map(t=>row(item(t.n),'<span class="pill">'+t.k+' άτ.</span>')).join('');
+  if(!plan.length)return dutySlots(db.people.length?available().length:Infinity).map(t=>row(item(t.n),'<span class="pill">'+t.k+' άτ.</span>')).join('');
   return [...new Set(plan.map(l=>l.task))].map(id=>{
     const list=plan.filter(l=>l.task===id);
     return '<section class="team"><h3>'+esc(list[0].n)+' · '+list.length+'</h3>'+list.map(jobRow).join('')+'</section>';
@@ -451,7 +454,7 @@ function fillBins(){
 function planActions(){
   if(!db.people.length)return '<button class="wide" onclick="go(2)">Ρύθμιση εργασιών</button>';
   if(currentPlan()===draft)return '<button class="dark wide" onclick="finalize()">Οριστικοποίηση αναθέσεων</button><button class="wide" onclick="draft=[];render()">Απόρριψη προεπισκόπησης</button>';
-  if(planned().length)return (missingBins()?'<button class="dark wide" onclick="fillBins()">Κάδοι · Επιλογή 2 ατόμων</button>':'')+'<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
+  if(planned().length)return (new Set(planned().map(l=>l.p)).size<planned().length?'<p class="empty">Η αποθηκευμένη κατανομή έχει διπλές αναθέσεις. Για νέα κατανομή επίλεξε «Ακύρωση κατανομής» και μετά «Αυτόματη κατανομή».</p>':'')+(missingBins()?'<button class="dark wide" onclick="fillBins()">Κάδοι · Επιλογή 2 ατόμων</button>':'')+'<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
   return '<button class="dark wide" onclick="generate()">'+(db.people.length?'Αυτόματη κατανομή · Προεπισκόπηση':'Προσθήκη ονομάτων')+'</button>';
 }
 async function copyPlan(){
@@ -607,6 +610,37 @@ function rankCandidates(a,b){
   }
   return 0;
 }
+function dutySlots(count){
+ const slots=db.tasks.map(t=>({...t}));
+ if(count>=slots.reduce((sum,t)=>sum+t.k,0))return slots;
+ const priority=t=>{
+  const n=t.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+  return isToilet(n)?5:n.startsWith('ΠΡΟΘ')?4:n.startsWith('ΕΞΩΤ')?3:n.startsWith('ΚΑΔ')?0:2
+ };
+ const ranked=slots.map(t=>({t,limit:t.k,weight:priority(t)})).sort((a,b)=>b.weight-a.weight);
+ for(const {t} of ranked)t.k=0;
+ // Reserve one bin duty before allocating the other teams.
+ const bins=ranked.find(x=>!x.weight);
+ if(bins&&count>0){bins.t.k=1;count--}
+ const rest=ranked.filter(x=>x!==bins);
+ for(const {t} of rest)if(count>0){t.k=1;count--}
+ while(count>0){
+  let best=null;
+  for(const x of rest){
+   if(x.t.k>=x.limit)continue;
+   if(x.weight===4&&rest.some(y=>y.weight===3&&y.t.k<x.t.k&&y.t.k<y.limit)&&rest.some(y=>y.weight===5&&y.t.k<=x.t.k))continue;
+   if(!best||x.weight*(best.t.k+1)>best.weight*(x.t.k+1))best=x;
+  }
+  if(!best)break;
+  best.t.k++;count--;
+ }
+ return slots
+}
+function slotSummary(){
+ const total=db.tasks.reduce((a,t)=>a+t.k,0);
+ const n=currentPlan().length||(db.people.length?Math.min(total,available().length):total);
+ return n<total?n+' από '+total+' θέσεις':total+' θέσεις'
+}
 function generate(){
   if(planned().length)return;
   if(!db.people.length){go(1);addPeople();return}
@@ -616,14 +650,14 @@ function generate(){
     return;
   }
   const added=[];
-  const tasks=[...db.tasks].sort((a,b)=>Number(isToilet(b.n))-Number(isToilet(a.n)));
+  const tasks=dutySlots(pool.length).sort((a,b)=>Number(isToilet(b.n))-Number(isToilet(a.n)));
   const members=pool.map(p=>{
     const history=credited().filter(l=>l.p===p.id && l.d<=date).reverse().sort((a,b)=>b.d.localeCompare(a.d));
     return {p,history,last:history.find(l=>!l.extra),today:0};
   });
   for(const task of tasks){
     const toilets=isToilet(task.n);
-    const candidates=members.map(member=>{
+    const candidates=members.filter(member=>!member.today).map(member=>{
       const {history,last,today}=member;
       const previous=history.filter(l=>sameDuty(l,task));
       const repeat=Number(Boolean(last && sameDuty(last,task)));
@@ -640,11 +674,11 @@ function generate(){
       member.today++;
     }
   }
-draft=added;render();get('msg').textContent=(added.length<db.tasks.reduce((v,t)=>v+t.k,0)?'Μερική κάλυψη — τα διαθέσιμα άτομα δεν επαρκούν για όλες τις θέσεις.':'Προεπισκόπηση. Η οριστικοποίηση καταχωρίζει τις εργασίες.')}
+draft=added;render();get('msg').textContent=(added.length<db.tasks.reduce((v,t)=>v+t.k,0)?'Προσαρμοσμένη κατανομή · Μία βασική εργασία ανά άτομο.':'Προεπισκόπηση. Η οριστικοποίηση καταχωρίζει τις εργασίες.')}
 function removeLog(id){if(confirm('Να διαγραφεί η εγγραφή και να αφαιρεθεί από το σύνολο;')){db.logs=db.logs.filter(l=>l.id!==id);save()}}
 function render(){get('msg').textContent='';get('nav').innerHTML=tabs.map((n,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+glyph(i)+n+'</button>').join('');get('title').textContent=titles[tab];get('sub').textContent=subs[tab];let html='';
 if(tab===0){let lines=planView();
-html=overview()+'<div class="grid"><section id="plan" class="card"><div class="line"><h2>Βασικές καθαριότητες</h2><span class="pill">'+(draft.length?'Προεπισκόπηση':planned().length?'Αποθηκευμένη':db.tasks.reduce((a,t)=>a+Number(t.k),0)+' θέσεις')+'</span></div><p class="hint">Οι τουαλέτες έχουν δική τους σειρά. Επιβεβαίωσε ποιοι πήγαν για να μετρήσει η δουλειά στην επόμενη κατανομή.</p>'+lines+planActions()+'</section><aside><section class="card extra"><div class="icon">＋</div><h2>Έκτακτη αγγαρεία</h2><p class="hint">Δήλωσε πόσα άτομα χρειάζονται ή πέρασε τα ονόματα όσων πήγαν.</p><button class="primary" onclick="extra()">＋ Έκτακτη ομάδα</button><button class="wide" onclick="extra(true)">Μετά την εκπαίδευση</button></section><section class="card"><div class="line"><h3>Διαθέσιμα άτομα</h3><span class="pill">'+available().length+' / '+db.people.length+'</span></div><button class="wide" onclick="go(1)">Διαθεσιμότητα και εξαιρέσεις</button>'+exclusions()+'</section></aside></div>'}
+html=overview()+'<div class="grid"><section id="plan" class="card"><div class="line"><h2>Βασικές καθαριότητες</h2><span class="pill">'+(draft.length?'Προεπισκόπηση':planned().length?'Αποθηκευμένη':slotSummary())+'</span></div><p class="hint">Οι τουαλέτες έχουν δική τους σειρά. Επιβεβαίωσε ποιοι πήγαν για να μετρήσει η δουλειά στην επόμενη κατανομή.</p>'+lines+planActions()+'</section><aside><section class="card extra"><div class="icon">＋</div><h2>Έκτακτη αγγαρεία</h2><p class="hint">Δήλωσε πόσα άτομα χρειάζονται ή πέρασε τα ονόματα όσων πήγαν.</p><button class="primary" onclick="extra()">＋ Έκτακτη ομάδα</button><button class="wide" onclick="extra(true)">Μετά την εκπαίδευση</button></section><section class="card"><div class="line"><h3>Διαθέσιμα άτομα</h3><span class="pill">'+available().length+' / '+db.people.length+'</span></div><button class="wide" onclick="go(1)">Διαθεσιμότητα και εξαιρέσεις</button>'+exclusions()+'</section></aside></div>'}
 if(tab===0 && daylogs().some(l=>l.extra)){
   html+='<section class="card"><h2>Έκτακτες δουλειές ημέρας</h2>'+daylogs().filter(l=>l.extra).map(jobRow).join('')+'</section>';
 }
