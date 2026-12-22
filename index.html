@@ -363,6 +363,27 @@ function newRoster(){if(localStorage.getItem('seira-share-1'))return alert('Η �
     location.reload();
   }catch{alert('Δεν υπήρχε χώρος για ασφαλή αλλαγή λίστας.')}
 }
+function recoverAbsences(){
+ let old;
+ try{old=JSON.parse(localStorage.getItem(key+'-previous'))}catch{}
+ const rows=[];
+ for(const d of Object.keys(old?.away||{}).sort().reverse()){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;
+  for(const id of old.away[d]){
+   const p=db.people.find(p=>p.id===id);
+   if(!p||statusFor(id,d)!==reasons[0])continue;
+   const r=old.reasons?.[d]?.[id]||'Άλλο';
+   rows.push({d,id,r,n:p.n})
+  }
+ }
+ if(!rows.length){alert('Δεν βρέθηκαν εξαιρέσεις που λείπουν στην προηγούμενη λίστα.');return}
+ modalForm('Ανάκτηση εξαιρέσεων','<p>Επίλεξε μόνο τις εγγραφές που θέλεις να επαναφέρεις.</p>'+rows.map(({d,n,r},i)=>'<label><input class="check" type="checkbox" name="recover" value="'+i+'"> '+esc(n)+' · '+esc(r)+' · '+format(d)+'</label>').join(''),f=>{
+  const selected=f.getAll('recover');
+  if(!selected.length)return false;
+  for(const i of selected){const {d,id,r}=rows[i];setStatus(id,r,d,true)}
+  date=rows[selected[0]].d;save('Ανακτήθηκαν '+selected.length+' εξαιρέσεις.')
+ })
+}
 function previousRoster(){if(localStorage.getItem('seira-share-1')&&!confirm('Αυτό θα αλλάξει τη λίστα σε όλες τις συσκευές. Συνέχεια;'))return;
   if(!confirm('Να ανταλλάξεις την τρέχουσα και την προηγούμενη λίστα;'))return;
   try{
@@ -381,7 +402,7 @@ function roster(){
   return '<section class="card"><div class="line"><h2>Διμοιρία · '+db.people.length+'</h2><div class="tools"><button onclick="groupForm()">＋ Ομάδα</button><button onclick="bulk()">Εξαιρέσεις</button><button class="primary" onclick="addPeople()">＋ Ονόματα</button></div></div>'+picker()+exclusions()+
   '<p class="hint">Πάτησε όνομα για αλλαγή ή μετακίνηση. Πάτησε την κατάσταση για να ορίσεις αιτία και διάρκεια εξαίρεσης.</p><input type="search" style="width:100%" placeholder="Αναζήτηση ονόματος" value="'+esc(searchName)+'" oninput="searchName=this.value;get(\'teams\').innerHTML=groupList()"><div id="teams">'+groupList()+'</div>'+archiveList()+'<div class="tools team">'+
     (db.people.length||db.logs.length||db.archived?.length?'<button onclick="newRoster()">Νέα κενή λίστα</button>':'')+
-    (previous?'<button onclick="previousRoster()">Προηγούμενη λίστα</button>':'')+'</div></section>';
+    (previous?'<button onclick="recoverAbsences()">Ανάκτηση εξαιρέσεων</button><button onclick="previousRoster()">Προηγούμενη λίστα</button>':'')+'</div></section>';
 }
 function currentPlan(){return draft.length&&draft[0].d===date?draft:planned()}
 function finalize(){
