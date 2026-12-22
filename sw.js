@@ -1,4 +1,4 @@
-const cacheName = 'seira-v5-6';
+const cacheName = 'seira-v5-7';
 const shell = ['./','./sync.js','./favicon.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));

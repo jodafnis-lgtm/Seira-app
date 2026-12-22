@@ -425,7 +425,7 @@ function replaceOne(id){
   if(!ranked.length){alert('Δεν υπάρχει διαθέσιμο άτομο χωρίς ανάθεση.');return}
   modalForm('Αντικατάσταση','<p>'+esc(slot.n)+' · '+esc(person(slot.p))+'</p><label>Προτεινόμενος αντικαταστάτης<select name="person">'+options(ranked.map(x=>x.p))+'</select></label>',f=>{
     if(!draft.includes(slot)){slot.before=person(slot.p);slot.beforeId=slot.p;slot.state='pending'}
-    slot.p=f.get('person');
+    delete slot.sharedBin;slot.p=f.get('person');
     if(draft.includes(slot))render();else save('Η αλλαγή αποθηκεύτηκε.');
   });
 }
@@ -451,10 +451,71 @@ function fillBins(){
   db.binsDec18=true;save('Οι κάδοι προστέθηκαν.')
  })
 }
+async function openScheduleCode(code){
+ if(!code||temporary)return;
+ code=code.split('#plan=').pop();if(!/^[a-zA-Z0-9_-]{230}$/.test(code)){alert('Έλεγξε τον κωδικό κατανομής.');return}
+ if(!db.people.length){alert('Άνοιξε την πρόσκληση στον περιηγητή όπου έχεις τα ονόματα ή βάλε τον κωδικό από το Πρόγραμμα της εγκατεστημένης Σειράς.');return}
+ const packed=Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+ const secret=await crypto.subtle.importKey('raw',Uint8Array.from(packed.slice(0,32).match(/../g),x=>parseInt(x,16)),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const tag=async s=>{
+  const normalized=s.normalize('NFD').replace(/[^\p{L}]/gu,'').toUpperCase();
+  const bytes=await crypto.subtle.sign('HMAC',secret,new TextEncoder().encode(normalized));
+  return Array.from(new Uint8Array(bytes).slice(0,6),b=>b.toString(16).padStart(2,'0')).join('')
+ };
+ const tags=Array.from({length:13},(_,i)=>[0,1].map(j=>packed.slice(32+24*i+12*j,44+24*i+12*j)));
+ const people=await Promise.all(db.people.map(async p=>({p,full:await tag(p.n),last:await tag(p.n.trim().split(/\s+/)[0])})));
+ const matches=tags.map(([full,last])=>{
+  const exact=people.filter(x=>x.full===full);
+  const hits=exact.length?exact:people.filter(x=>x.last===last);
+  return hits.length===1?hits[0].p:null
+ });
+ if(!matches.some(Boolean)){alert('Δεν βρέθηκε αντίστοιχη λίστα. Έλεγξε τον κωδικό και τη διμοιρία.');return}
+ const d='2026-12-23';
+ const groups=[[0,1,2,3,4],[5,6,7,8,9],[10,11],[6]];
+ const tasks=basicTasks.map(([n])=>db.tasks.find(t=>t.n===n));
+ if(tasks.some(t=>!t)){alert('Λείπει μία από τις τέσσερις βασικές εργασίες.');return}
+ const prior=db.logs.filter(l=>l.d===d&&!l.extra);
+ const roster=matches.map((p,i)=>'<label>'+ (i===12?'Διόρθωση ιστορικού':(i+1)+'.')+'<select '+(i===12?'':'required')+' name="who'+i+'"><option value="">'+(i===12?'Χωρίς διόρθωση':'Επίλεξε άτομο')+'</option>'+db.people.map(x=>'<option value="'+esc(x.id)+'" '+(p===x?'selected':'')+'>'+esc(x.n)+(statusFor(x.id,d)===reasons[0]?'':' · '+esc(statusFor(x.id,d)))+'</option>').join('')+'</select></label>');
+ let fields=prior.length?'<p class="empty">Η αποθήκευση θα αντικαταστήσει μόνο τις βασικές αναθέσεις της 23/12. Οι έκτακτες παραμένουν.</p>':'';
+ fields+=groups.map((ids,g)=>'<h3>'+esc(tasks[g].n)+' · '+ids.length+'</h3>'+(g===3?'<p id="alsoBins"></p>':ids.map(i=>roster[i]).join(''))).join('');
+ fields+=roster[12]+'<div id="wcHistory"></div>';
+ const past=id=>db.logs.filter(l=>l.p===id&&l.d<d&&done(l)&&isToilet(l.n));
+ modalForm('23/12/2026 · 12 άτομα',fields,f=>{
+  const ids=matches.map((_,i)=>f.get('who'+i));
+  if(new Set(ids.slice(0,12)).size!==12){alert('Διάλεξε 12 διαφορετικά άτομα. Η διπλή ανάθεση στους κάδους γίνεται αυτόματα.');return false}
+  const absent=ids.slice(0,12).filter(id=>statusFor(id,d)!==reasons[0]);
+  if(absent.length&&!confirm('Έχουν εξαίρεση στις 23/12 οι '+absent.map(person).join(', ')+'. Να ανατεθούν παρ’ όλα αυτά;'))return false;
+  const next=groups.flatMap((list,g)=>list.map(i=>{
+   const t=tasks[g],p=ids[i],old=prior.find(l=>l.task===t.id&&l.p===p);
+   return {...(old||{id:uid(),state:'pending'}),n:t.n,d,p,task:t.id,extra:false,sharedBin:i===6}
+  }));
+  if(prior.length&&!confirm('Επιβεβαιώνεις την αντικατάσταση των βασικών αναθέσεων της 23/12;'))return false;
+  try{localStorage.setItem(key+'-before-import-23',JSON.stringify(db))}catch{alert('Δεν υπάρχει χώρος για ασφαλή αποθήκευση.');return false}
+  const fix=f.getAll('correct');
+  for(const l of past(ids[12]))if(fix.includes(l.id)){l.n='Άλλο';l.task='other-history'}
+  db.logs=db.logs.filter(l=>!prior.includes(l)).concat(next);
+  date=d;tab=0;save('23/12 · 13 αναθέσεις, 12 άτομα · Διορθώσεις ιστορικού '+fix.length)
+ });
+ const form=get('form').elements;
+ const showBins=()=>get('alsoBins').textContent=person(form.who6.value)+' · και στους Προθαλάμους, κατ’ εξαίρεση';
+ const showPast=()=>{
+  const rows=past(form.who12.value);
+  get('wcHistory').innerHTML=rows.length?'<p>Αλλαγή από «Τουαλέτες» σε «Άλλο»</p>'+rows.map(l=>'<label><input class="check" type="checkbox" name="correct" value="'+esc(l.id)+'" '+(rows.length===1?'checked':'')+'> '+format(l.d)+'</label>').join(''):'<small>Δεν βρέθηκε εκτελεσμένη εργασία σε τουαλέτες για διόρθωση.</small>'
+ };
+ form.who6.onchange=showBins;form.who12.onchange=showPast;showBins();showPast()
+}
+function scheduleLink(){
+ const m=location.hash.match(/^#plan=([a-zA-Z0-9_-]{230})$/);
+ if(!m)return;
+ history.replaceState(null,'','/');
+ openScheduleCode(m[1]).catch(()=>alert('Δεν άνοιξε η κατανομή. Δοκίμασε από την εγκατεστημένη εφαρμογή.'))
+}
+addEventListener('hashchange',scheduleLink);
+window.addEventListener('load',scheduleLink);
 function planActions(){
   if(!db.people.length)return '<button class="wide" onclick="go(2)">Ρύθμιση εργασιών</button>';
   if(currentPlan()===draft)return '<button class="dark wide" onclick="finalize()">Οριστικοποίηση αναθέσεων</button><button class="wide" onclick="draft=[];render()">Απόρριψη προεπισκόπησης</button>';
-  if(planned().length)return (new Set(planned().map(l=>l.p)).size<planned().length?'<p class="empty">Η αποθηκευμένη κατανομή έχει διπλές αναθέσεις. Για νέα κατανομή επίλεξε «Ακύρωση κατανομής» και μετά «Αυτόματη κατανομή».</p>':'')+(missingBins()?'<button class="dark wide" onclick="fillBins()">Κάδοι · Επιλογή 2 ατόμων</button>':'')+'<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
+  if(planned().length)return (planned().some(l=>planned().some(o=>o.id!==l.id&&o.p===l.p&&!(l.sharedBin&&o.sharedBin)))?'<p class="empty">Η αποθηκευμένη κατανομή έχει διπλές αναθέσεις. Για νέα κατανομή επίλεξε «Ακύρωση κατανομής» και μετά «Αυτόματη κατανομή».</p>':'')+(missingBins()?'<button class="dark wide" onclick="fillBins()">Κάδοι · Επιλογή 2 ατόμων</button>':'')+'<button class="primary wide" onclick="copyPlan()">Αντιγραφή προγράμματος</button><button class="wide" onclick="resetPlan()">Ακύρωση κατανομής</button>';
   return '<button class="dark wide" onclick="generate()">'+(db.people.length?'Αυτόματη κατανομή · Προεπισκόπηση':'Προσθήκη ονομάτων')+'</button>';
 }
 async function copyPlan(){
@@ -691,6 +752,7 @@ if(tab===0 && db.people.length){
   html+='<section class="card"><h2>Ομάδες · '+db.people.length+' άτομα</h2>'+db.groups.map(g=>'<h3 style="margin-top:16px">'+esc(g.n)+' · Ομαδάρχης '+esc(person(g.lead))+'</h3><div>'+db.people.filter(p=>p.group===g.id).map(p=>esc(p.n)).join(', ')+'</div>').join('')+'</section>';
 }
 if(tab===0&&!db.people.length)html='<section class="card start"><span class="icon">'+glyph(1)+'</span><div><h2>Φτιάξε τη διμοιρία σου</h2><p class="hint">Βάλε ένα όνομα ανά γραμμή και επίλεξε ομάδα ή ισομερή κατανομή.</p></div><button class="dark" onclick="go(1);addPeople()">'+glyph(5)+'Προσθήκη ονομάτων</button></section>'+html;
+if(tab===0&&db.people.length)html+='<button class="wide" onclick="openScheduleCode(prompt(&quot;Κωδικός κατανομής&quot;)?.trim())">Εισαγωγή με κωδικό</button>';
 get('view').innerHTML=html;get('nav').children[tab].setAttribute('aria-current','page');
 if(tab===0&&draft.length)get('msg').textContent='Η προεπισκόπηση ακυρώνεται αν αλλάξεις ημερομηνία ή αποθηκεύσεις άλλες αλλαγές.';}
 function resetPlan(){if(confirm('Να ακυρωθεί η κατανομή αυτής της ημέρας; Οι έξτρα εργασίες διατηρούνται.')){db.logs=db.logs.filter(l=>l.d!==date||l.extra);save()}}
