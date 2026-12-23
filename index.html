@@ -148,7 +148,7 @@ function changeDate(d){if(d){draft=[];date=d;render()}}
 function picker(){return '<div class="day"><strong>Ημερομηνία</strong><input aria-label="Ημερομηνία" type="date" value="'+date+'" onchange="changeDate(this.value)"></div>'}
 function row(a,b){return '<div class="row">'+a+b+'</div>'}
 function item(n,i='◇'){if(i==='◇')i=glyph(isToilet(n)?7:/προθ/i.test(n)?8:/εξω/i.test(n)?10:/κάδ/i.test(n)?9:2);return '<div class="item"><span class="icon">'+i+'</span><strong>'+esc(n)+'</strong></div>'}
-function modalForm(t,f,fn){get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
+function modalForm(t,f,fn){get('form').querySelector('.dark.wide').textContent='Αποθήκευση';get('mt').textContent=t;get('fields').innerHTML=f;submit=fn;get('modal').showModal()}
 get('form').onsubmit=e=>{e.preventDefault();if(submit(new FormData(e.target))!==false)get('modal').close()};
 tabs.push('Στατιστικά');
 titles.push('Στατιστικά διμοιρίας');
@@ -451,10 +451,23 @@ function fillBins(){
   db.binsDec18=true;save('Οι κάδοι προστέθηκαν.')
  })
 }
+function importPlan(value=''){
+ modalForm('Κατανομή 23/12/2026','<p>Επικόλλησε τον κωδικό ή ολόκληρο τον σύνδεσμο από τη συνομιλία.</p><textarea required name="planInput" rows="5" spellcheck="false" aria-label="Κωδικός κατανομής" style="width:100%;overflow-wrap:anywhere"></textarea>'+(db.people.length?'':'<p>Εδώ δεν υπάρχουν ονόματα. Αντέγραψε τον κωδικό και άνοιξε τη Σειρά από την αρχική οθόνη όπου έχεις τη λίστα σου.</p>'),f=>{
+   previewPlan(f.get('planInput'));return false
+ });
+ const input=get('form').elements.planInput;
+ input.value=value;
+ get('form').querySelector('.dark.wide').textContent='Προεπισκόπηση';
+ input.focus();input.select()
+}
+function previewPlan(value){
+ openScheduleCode(value.replace(/\s/g,'')).catch(()=>alert('Δεν άνοιξε η κατανομή. Δοκίμασε από την εγκατεστημένη εφαρμογή.'))
+}
 async function openScheduleCode(code){
- if(!code||temporary)return;
+ if(temporary){alert('Η αποθήκευση δεν είναι διαθέσιμη.');return}
  code=code.split('#plan=').pop();if(!/^[a-zA-Z0-9_-]{230}$/.test(code)){alert('Έλεγξε τον κωδικό κατανομής.');return}
  if(!db.people.length){alert('Άνοιξε την πρόσκληση στον περιηγητή όπου έχεις τα ονόματα ή βάλε τον κωδικό από το Πρόγραμμα της εγκατεστημένης Σειράς.');return}
+ const snapshot=JSON.stringify(db);
  const packed=Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0).toString(16).padStart(2,'0')).join('');
  const secret=await crypto.subtle.importKey('raw',Uint8Array.from(packed.slice(0,32).match(/../g),x=>parseInt(x,16)),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  const tag=async s=>{
@@ -469,6 +482,7 @@ async function openScheduleCode(code){
   const hits=exact.length?exact:people.filter(x=>x.last===last);
   return hits.length===1?hits[0].p:null
  });
+ if(JSON.stringify(db)!==snapshot){importPlan(code);return}
  if(!matches.some(Boolean)){alert('Δεν βρέθηκε αντίστοιχη λίστα. Έλεγξε τον κωδικό και τη διμοιρία.');return}
  const d='2026-12-23';
  const groups=[[0,1,2,3,4],[5,6,7,8,9],[10,11],[6]];
@@ -481,6 +495,7 @@ async function openScheduleCode(code){
  fields+=roster[12]+'<div id="wcHistory"></div>';
  const past=id=>db.logs.filter(l=>l.p===id&&l.d<d&&done(l)&&isToilet(l.n));
  modalForm('23/12/2026 · 12 άτομα',fields,f=>{
+  if(JSON.stringify(db)!==snapshot){alert('Άλλαξε η λίστα. Άνοιξε ξανά την κατανομή.');return false}
   const ids=matches.map((_,i)=>f.get('who'+i));
   if(new Set(ids.slice(0,12)).size!==12){alert('Διάλεξε 12 διαφορετικά άτομα. Η διπλή ανάθεση στους κάδους γίνεται αυτόματα.');return false}
   const absent=ids.slice(0,12).filter(id=>statusFor(id,d)!==reasons[0]);
@@ -494,8 +509,9 @@ async function openScheduleCode(code){
   const fix=f.getAll('correct');
   for(const l of past(ids[12]))if(fix.includes(l.id)){l.n='Άλλο';l.task='other-history'}
   db.logs=db.logs.filter(l=>!prior.includes(l)).concat(next);
-  date=d;tab=0;save('23/12 · 13 αναθέσεις, 12 άτομα · Διορθώσεις ιστορικού '+fix.length)
+  date=d;tab=0;save('23/12 · 13 αναθέσεις, 12 άτομα · Διορθώσεις ιστορικού '+fix.length);window.scrollTo(0,0)
  });
+ get('modal').scrollTop=0;
  const form=get('form').elements;
  const showBins=()=>get('alsoBins').textContent=person(form.who6.value)+' · και στους Προθαλάμους, κατ’ εξαίρεση';
  const showPast=()=>{
@@ -507,8 +523,9 @@ async function openScheduleCode(code){
 function scheduleLink(){
  const m=location.hash.match(/^#plan=([a-zA-Z0-9_-]{230})$/);
  if(!m)return;
- history.replaceState(null,'','/');
- openScheduleCode(m[1]).catch(()=>alert('Δεν άνοιξε η κατανομή. Δοκίμασε από την εγκατεστημένη εφαρμογή.'))
+ if(!db.people.length){importPlan(m[1]);return}
+ history.replaceState(null,'',location.pathname+location.search);
+ previewPlan(m[1])
 }
 addEventListener('hashchange',scheduleLink);
 window.addEventListener('load',scheduleLink);
@@ -752,7 +769,14 @@ if(tab===0 && db.people.length){
   html+='<section class="card"><h2>Ομάδες · '+db.people.length+' άτομα</h2>'+db.groups.map(g=>'<h3 style="margin-top:16px">'+esc(g.n)+' · Ομαδάρχης '+esc(person(g.lead))+'</h3><div>'+db.people.filter(p=>p.group===g.id).map(p=>esc(p.n)).join(', ')+'</div>').join('')+'</section>';
 }
 if(tab===0&&!db.people.length)html='<section class="card start"><span class="icon">'+glyph(1)+'</span><div><h2>Φτιάξε τη διμοιρία σου</h2><p class="hint">Βάλε ένα όνομα ανά γραμμή και επίλεξε ομάδα ή ισομερή κατανομή.</p></div><button class="dark" onclick="go(1);addPeople()">'+glyph(5)+'Προσθήκη ονομάτων</button></section>'+html;
-if(tab===0&&db.people.length)html+='<button class="wide" onclick="openScheduleCode(prompt(&quot;Κωδικός κατανομής&quot;)?.trim())">Εισαγωγή με κωδικό</button>';
+if(tab===0){
+ const d='2026-12-23', records=db.logs.filter(l=>l.d===d&&!l.extra);
+ const saved=records.length===13&&records.filter(l=>l.sharedBin).length===2;
+ const button='<button class="primary wide" onclick="importPlan()">Εισαγωγή 23/12 με κωδικό</button>';
+ if(saved&&date===d)html='<section class="card"><strong>23/12 · 13 αναθέσεις · '+new Set(records.map(l=>l.p)).size+' άτομα</strong></section>'+html;
+ if(!saved&&(date===d||today()<=d))html=button+html;
+ else html+=button;
+}
 get('view').innerHTML=html;get('nav').children[tab].setAttribute('aria-current','page');
 if(tab===0&&draft.length)get('msg').textContent='Η προεπισκόπηση ακυρώνεται αν αλλάξεις ημερομηνία ή αποθηκεύσεις άλλες αλλαγές.';}
 function resetPlan(){if(confirm('Να ακυρωθεί η κατανομή αυτής της ημέρας; Οι έξτρα εργασίες διατηρούνται.')){db.logs=db.logs.filter(l=>l.d!==date||l.extra);save()}}
